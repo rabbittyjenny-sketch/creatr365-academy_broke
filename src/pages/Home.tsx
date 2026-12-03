@@ -73,7 +73,6 @@ function useAOS() {
   }, []);
 }
 
-/* ─── WHY data ──────────────────────────── */
 /* ════════════════════════════════════════════
    SCENE REVEAL
    Viewport-triggered artwork reveal, independent of parallax.
@@ -97,13 +96,7 @@ function useSceneReveal() {
 }
 
 
-const WHY = [
-  { them: 'สูตรสำเร็จที่หาดูในโลกออนไลน์',         us: 'มีโครงสร้างเบื้องหลังของแต่ละคอร์สโดยใช้ PPACT Framework 5 มิติ เป็นแกนหลักและมี Framework เฉพาะของCreatr365 เท่านั้น' },
-  { them: 'เทคนิคที่เอามาปรับใช้กับตัวเองไม่ได้ แข่งลดราคาสินค้าและลดค่าตอบแทนของตัวเองเพื่อให้ได้งาน',          us: 'ผู้เรียนต้องเข้าใจพื้นฐานสำคัญเป็นแกนหลักของทุกอย่าง ไปจนถึงบทเรียนของการอ่านค่าตัวเลข รวมถึงการนำตัวเลขนั้นๆไปวิเคราะห์ เพื่อวางแผนในอนาคต พร้อมตัวช่วย AI Tools' },
-  { them: 'สอนตามทฤษฎีที่มีแต่คำศัพท์เทคนิค,ไม่วิเคราะห์ตัวเลข',    us: 'เครื่องมือ,เทมเพลตรวมถึงชุดคำศัพท์ที่ต้องรู้ในอาชีพนี้ คู่มือใช้เลือกใช้คำอธิบายแบบที่คนปกติเข้าใจได้ง่ายๆ' },
-  { them: 'เน้นเฉพาะคนที่อยากรวย แต่ไม่มีคำแนะนำในโครงสร้างของการเติบโตแบบ Team-Work ที่ทำให้ทั้งทีมหรือองค์กรก้าวไปด้วยกัน',        us: 'เรียนรู้ตั้งแต่ประวัติความเป็นมา ระบบนิเวศน์ของ Live Streamer เพื่อเห็นความสำคัญและการสร้างมาตรฐานให้ตัวเองเพื่อตอบโจทย์ในอาชีพนี้ได้อย่างถาวร' },
-  { them: 'เรียนจบไม่รู้จะทำอะไรต่อ',                  us: 'ภาพรวมและความสำคัญของระบบ, เพิ่มคุณค่าในอาชีพ/พัฒนาตัวเองอย่างต่อเนื่อง “Be a Creator Not a Comsumer” เพื่อมีมาตรฐานของตัวเอง,ทีม,องค์กร เทียบเท่าระดับสากลและพร้อมก้าวเข้าสู่การเป็น host ในระดับ global ได้' },
-];
+
 
 
 const MOTION_CSS = `
@@ -152,9 +145,9 @@ const MOTION_CSS = `
 
   /* Restrained title plates for the three-stage Live Commerce journey. */
   .c365-journey-heading {
-    position:absolute; z-index:4; top:clamp(30px,4.5vh,54px); left:clamp(28px,5vw,72px);
-    width:min(460px,calc(100% - 56px)); box-sizing:border-box; padding:13px 18px 14px 17px;
-    background:rgba(6,6,6,.88); border-left:3px solid #CC0033; border-top:1px solid rgba(255,255,255,.1);
+    position:absolute; z-index:4; top:clamp(30px,4.5vh,54px); right:clamp(28px,5vw,72px);
+    width:min(460px,calc(100% - 56px)); box-sizing:border-box; padding:13px 17px 14px 18px;
+    background:rgba(6,6,6,.88); border-right:3px solid #CC0033; border-top:1px solid rgba(255,255,255,.1);
     border-bottom:1px solid rgba(255,255,255,.08); backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px);
   }
   .c365-journey-kicker { margin:0; color:rgba(255,255,255,.48); font-size:8px; font-weight:900; letter-spacing:.26em; text-transform:uppercase; }
@@ -166,8 +159,8 @@ const MOTION_CSS = `
   [data-scene="7"].is-visible .c365-journey-rule,[data-scene="8"].is-visible .c365-journey-rule,[data-scene="9"].is-visible .c365-journey-rule { transform:scaleX(1); }
   [data-scene="7"].is-visible .c365-journey-heading,[data-scene="8"].is-visible .c365-journey-heading,[data-scene="9"].is-visible .c365-journey-heading { animation:c365JourneyPanelIn .7s cubic-bezier(.16,1,.3,1) both; }
   @keyframes c365JourneyPanelIn { from { opacity:0; transform:translate3d(0,12px,0); } to { opacity:1; transform:translate3d(0,0,0); } }
-  @media (max-width:820px) { .c365-journey-heading { top:clamp(24px,4vh,42px); left:24px; width:min(420px,calc(100% - 48px)); } }
-  @media (max-width:480px) { .c365-journey-heading { top:20px; left:16px; width:calc(100% - 32px); padding:11px 13px; } .c365-journey-kicker { font-size:7px; letter-spacing:.18em; } .c365-journey-title { font-size:23px; } .c365-journey-description { font-size:12px; } }
+  @media (max-width:820px) { .c365-journey-heading { top:clamp(24px,4vh,42px); right:24px; width:min(420px,calc(100% - 48px)); } }
+  @media (max-width:480px) { .c365-journey-heading { top:20px; right:16px; width:calc(100% - 32px); padding:11px 13px; } .c365-journey-kicker { font-size:7px; letter-spacing:.18em; } .c365-journey-title { font-size:23px; } .c365-journey-description { font-size:12px; } }
   @media (prefers-reduced-motion:reduce) { .c365-journey-rule { transform:scaleX(1) !important; transition:none !important; } [data-scene="7"].is-visible .c365-journey-heading,[data-scene="8"].is-visible .c365-journey-heading,[data-scene="9"].is-visible .c365-journey-heading { animation:none !important; } }
 
   /* Motion vocabulary: different cadence per scene, not one formula for all 13. */
@@ -519,62 +512,45 @@ export default function Home() {
        
       {/* ═════════════════════════════════════
           §6  THE NEXT STEP
-          Audience qualification + four existing framed learning formats.
+          A quiet, automatic album on the left; audience intentions on the right.
       ═════════════════════════════════════ */}
       <section className="c365-scene c365-s6-section" data-scene="6" style={{ position: 'relative', minHeight: '100vh', overflow: 'hidden' }}>
-        <div ref={familyBgRef} className="c365-s6-background" aria-hidden="true">
-          <div className="c365-scene-bg-reveal">
-            <img
-              className="c365-motion-bg-slow"
-              src="/images/Team-work1.jpg"
-              alt=""
-              style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'left center' }}
-            />
-          </div>
-        </div>
-        <div className="c365-s6-overlay" aria-hidden="true" />
-
+        <div className="c365-s6-ambient" aria-hidden="true" />
         <div className="c365-s6-shell">
-          <header className="c365-s6-intro" data-aos="fade-up">
-            <p className="c365-s6-kicker"><span>06</span> / THE NEXT STEP</p>
-            <h2 className="c365-s6-main-title">
-              คุณไม่จำเป็นต้องเสียเงินเพื่อแลกกับการได้รู้แค่ว่า “จะต้อง..เปิดไลฟ์อย่างไร”
-            </h2>
-            <p className="c365-s6-intro-copy">
-              หากคุณอาจต้องการแค่ไลฟ์ขายสินค้าของตัวเองเป็นครั้งคราว/ไม่ได้ต้องการทำอาชีพไลฟ์ขายของเป็นอาชีพจริงจัง เพราะความรู้บางอย่าง...ก็มีให้เรียนฟรีเยอะแยะ ในโลกออนไลน์
-            </p>
-          </header>
-
-          <div className="c365-family-row" aria-label="Creatr365 learning formats">
-            {[
-              '/images/pro-course-online.png',
-              '/images/pro-workshop-liveclass.png',
-              '/images/pro-AI-tech.png',
-              '/images/pro-community.png'
-            ].map((src, i) => (
-              <div
-                key={src}
-                className="c365-family-card"
-                data-aos="zoom-in"
-                data-aos-delay={String(i * 100 + 80)}
-                style={{ ['--card-index' as any]: i }}
-              >
-                <span className="c365-family-card-index">0{i + 1}</span>
-                <div className="c365-family-card-inner">
-                  <img src={src} alt="" loading="lazy" decoding="async" />
+          <div className="c365-s6-album-column" data-aos="fade-right">
+            <div className="c365-s6-album-stage" aria-label="ภาพรูปแบบการเรียนรู้ของ Creatr365 แสดงสลับอัตโนมัติ">
+              <div className="c365-s6-album-halo" aria-hidden="true" />
+              {[
+                '/images/pro-course-online.png',
+                '/images/pro-workshop-liveclass.png',
+                '/images/pro-AI-tech.png',
+                '/images/pro-community.png'
+              ].map((src, i) => (
+                <div
+                  key={src}
+                  className={`c365-s6-album-slide${i === 0 ? ' is-first' : ''}`}
+                  style={{ ['--album-delay' as any]: `${-i * 5.25}s` }}
+                >
+                  <img src={src} alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
                 </div>
-                <span className="c365-family-card-edge" aria-hidden="true" />
+              ))}
+              <div className="c365-s6-album-index" aria-hidden="true">
+                <span>CREATR365</span>
+                <span>LEARNING / 04</span>
               </div>
-            ))}
+            </div>
+            <div className="c365-s6-album-progress" aria-hidden="true">
+              <span /><span /><span /><span />
+            </div>
           </div>
 
-          <div className="c365-s6-intentions">
-            <div className="c365-s6-question-heading" data-aos="fade-up">
-              <p className="c365-s6-kicker">IF YOU SEE YOURSELF HERE</p>
-              <h3>ถ้าคุณกำลังมีความคิดว่า...........</h3>
-            </div>
+          <div className="c365-s6-copy-column">
+            <header className="c365-s6-question-heading" data-aos="fade-up">
+              <p className="c365-s6-kicker"><span>06</span> / THE NEXT STEP</p>
+              <h2>หากคุณกำลังคิดว่า...</h2>
+            </header>
 
-            <div className="c365-s6-question-grid">
+            <div className="c365-s6-question-list">
               {[
                 'ฉันอยากเป็นแม่ค้าขายของในไลฟ์ เป็น Live Host',
                 'ฉันอยากให้แบรนด์ดังๆจ้างฉันไปไลฟ์เยอะๆ',
@@ -584,22 +560,11 @@ export default function Home() {
                 'ฉันอยากเติบโตจาก Host ในวันนี้ก่อน แล้วค่อยพัฒนาไปเป็นคนวางแผนหรือบริหารระบบ Live Commerce',
                 'แล้วมันต้องทำยังไง ?  ใช้วิธีไหนที่จะทำให้คนดูเค้าไว้วาางใจมากพอที่มาะซื้อของในไลฟ์กับฉัน'
               ].map((q, i) => (
-                <div className="c365-s6-question" key={i} data-aos="fade-up" data-aos-delay={String(55 * i)}>
+                <div className="c365-s6-question" key={i} data-aos="fade-up" data-aos-delay={String(65 * i)}>
                   <span className="c365-s6-question-number">{String(i + 1).padStart(2, '0')}</span>
                   <p>{q}</p>
+                  <span className="c365-s6-question-mark" aria-hidden="true">↗</span>
                 </div>
-              ))}
-            </div>
-
-            <p className="c365-s6-closing" data-aos="fade-up">
-              นี่คือจุดที่การลงทุนกับความรู้และเข้ามาเป็นLive Host กับครอบครัว-Creatr365
-            </p>
-          </div>
-
-          <div className="c365-s6-marquee" aria-label="Free learning resources">
-            <div className="c365-s6-marquee-track">
-              {Array(4).fill(['Free Template', 'Free Ebook', 'Free Guide', 'Free Form', 'Free Checklist']).flat().map((item, i) => (
-                <span key={`${item}-${i}`}><i />{item}</span>
               ))}
             </div>
           </div>
@@ -607,39 +572,35 @@ export default function Home() {
 
         <style>{`
           .c365-s6-section { background:#080808; color:#fff; isolation:isolate; }
-          .c365-s6-background { position:absolute; inset:-3% 0; z-index:-2; opacity:.15; pointer-events:none; }
-          .c365-s6-background img { filter:grayscale(1) contrast(1.08); }
-          .c365-s6-overlay { position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(110deg,rgba(5,5,5,.96),rgba(5,5,5,.9) 52%,rgba(5,5,5,.96)); }
-          .c365-s6-shell { position:relative; z-index:1; width:min(1320px,100%); margin:0 auto; padding:clamp(54px,6vw,76px) clamp(20px,4vw,52px) 30px; box-sizing:border-box; }
-          .c365-s6-intro { max-width:1060px; margin:0 auto; }
-          .c365-s6-kicker { margin:0; color:rgba(255,255,255,.48); font-size:9px; font-weight:900; letter-spacing:.3em; text-transform:uppercase; }
+          .c365-s6-ambient { position:absolute; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at 18% 50%,rgba(204,0,51,.12),transparent 38%),linear-gradient(110deg,#090909,#050505 72%); }
+          .c365-s6-shell { position:relative; width:min(1360px,100%); min-height:100vh; margin:0 auto; padding:clamp(56px,7vw,88px) clamp(22px,4.6vw,64px); box-sizing:border-box; display:grid; grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr); gap:clamp(34px,6vw,86px); align-items:center; }
+          .c365-s6-album-column { width:100%; max-width:470px; justify-self:center; }
+          .c365-s6-album-stage { position:relative; width:100%; aspect-ratio:1 / 1; display:grid; place-items:center; perspective:1200px; isolation:isolate; }
+          .c365-s6-album-halo { position:absolute; inset:9%; border-radius:50%; background:radial-gradient(circle,rgba(204,0,51,.17),rgba(204,0,51,.035) 48%,transparent 72%); filter:blur(16px); }
+          .c365-s6-album-slide { position:absolute; inset:3%; display:grid; place-items:center; opacity:0; transform:translate3d(34%,5%,0) rotateY(23deg) scale(.76); transform-origin:center; filter:blur(7px); animation:c365AlbumCycle 21s cubic-bezier(.2,.7,.25,1) infinite; animation-delay:var(--album-delay,0s); backface-visibility:hidden; }
+          .c365-s6-album-slide img { display:block; width:100%; height:100%; object-fit:contain; object-position:center; filter:drop-shadow(0 24px 35px rgba(0,0,0,.5)); }
+          .c365-s6-album-index { position:absolute; left:4%; right:4%; bottom:1%; display:flex; align-items:center; justify-content:space-between; color:rgba(255,255,255,.38); font-size:8px; font-weight:900; letter-spacing:.24em; }
+          .c365-s6-album-index span:first-child { color:rgba(255,255,255,.62); }
+          .c365-s6-album-progress { display:flex; gap:7px; justify-content:center; margin:12px auto 0; }
+          .c365-s6-album-progress span { width:18px; height:2px; background:rgba(255,255,255,.16); transform-origin:left; animation:c365AlbumProgress 21s linear infinite; }
+          .c365-s6-album-progress span:nth-child(2) { animation-delay:-5.25s; }
+          .c365-s6-album-progress span:nth-child(3) { animation-delay:-10.5s; }
+          .c365-s6-album-progress span:nth-child(4) { animation-delay:-15.75s; }
+          .c365-s6-album-progress span:first-child { background:#CC0033; }
+          .c365-s6-copy-column { min-width:0; }
+          .c365-s6-kicker { margin:0; color:rgba(255,255,255,.42); font-size:9px; font-weight:900; letter-spacing:.28em; text-transform:uppercase; }
           .c365-s6-kicker span { color:#CC0033; }
-          .c365-s6-main-title { margin:14px 0 0; max-width:1000px; color:#fff; font-size:clamp(22px,2.3vw,32px); line-height:1.38; font-weight:850; letter-spacing:-.025em; }
-          .c365-s6-intro-copy { max-width:1000px; margin:12px 0 0; color:rgba(255,255,255,.7); font-size:clamp(13px,1.12vw,15px); line-height:1.8; }
-          .c365-family-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(10px,1.25vw,16px); margin:clamp(24px,3vw,38px) 0 clamp(34px,4vw,52px); perspective:1200px; }
-          .c365-family-card { position:relative; min-width:0; aspect-ratio:1.42 / 1; padding:9px; border:1px solid rgba(255,255,255,.2); border-radius:9px; overflow:hidden; background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025)); box-shadow:0 12px 30px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08); transform-style:preserve-3d; transition:transform .55s cubic-bezier(.16,1,.3,1),border-color .4s ease,box-shadow .4s ease; }
-          .c365-family-card:hover { z-index:3; transform:perspective(1000px) rotateX(2deg) rotateY(-3deg) translate3d(0,-6px,10px); border-color:rgba(204,0,51,.75); box-shadow:0 20px 40px rgba(0,0,0,.42),0 0 0 1px rgba(204,0,51,.1); }
-          .c365-family-card-index { position:absolute; z-index:2; top:12px; left:14px; color:rgba(255,255,255,.5); font-size:8px; font-weight:900; letter-spacing:.18em; transform:translateZ(18px); }
-          .c365-family-card-inner { position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:5px; background:rgba(0,0,0,.12); transform:translateZ(12px); }
-          .c365-family-card-inner img { display:block; width:100%; height:100%; object-fit:contain; object-position:center; }
-          .c365-family-card-edge { position:absolute; left:9px; right:9px; bottom:7px; height:2px; background:linear-gradient(90deg,transparent,#CC0033 50%,transparent); opacity:.7; }
-          [data-scene="6"].is-visible .c365-family-card { animation:c365FamilyCardIn .75s cubic-bezier(.16,1,.3,1) both; animation-delay:calc(var(--card-index,0) * 100ms); }
-          .c365-s6-intentions { border-top:1px solid rgba(255,255,255,.16); padding-top:clamp(22px,2.6vw,32px); }
-          .c365-s6-question-heading { margin-bottom:12px; }
-          .c365-s6-question-heading h3 { margin:8px 0 0; color:#fff; font-size:clamp(19px,2vw,26px); line-height:1.3; font-weight:800; letter-spacing:-.02em; }
-          .c365-s6-question-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(22px,3.6vw,48px); }
-          .c365-s6-question { display:grid; grid-template-columns:24px minmax(0,1fr); gap:10px; align-items:start; padding:13px 0; border-bottom:1px solid rgba(255,255,255,.1); }
+          .c365-s6-question-heading h2 { margin:14px 0 clamp(18px,2vw,27px); color:#fff; font-size:clamp(25px,3.1vw,42px); line-height:1.16; font-weight:850; letter-spacing:-.035em; }
+          .c365-s6-question-list { border-top:1px solid rgba(255,255,255,.16); }
+          .c365-s6-question { display:grid; grid-template-columns:28px minmax(0,1fr) 14px; gap:12px; align-items:start; padding:clamp(10px,1.12vw,15px) 0; border-bottom:1px solid rgba(255,255,255,.105); }
           .c365-s6-question-number { padding-top:3px; color:#CC0033; font-size:9px; font-weight:900; letter-spacing:.12em; }
-          .c365-s6-question p { margin:0; color:rgba(255,255,255,.82); font-size:clamp(13px,1.08vw,15px); line-height:1.7; }
-          .c365-s6-closing { margin:clamp(22px,2.8vw,34px) 0 0; padding:15px 0 15px 16px; border-left:2px solid #CC0033; color:#fff; font-size:clamp(15px,1.45vw,19px); line-height:1.55; font-weight:800; }
-          .c365-s6-marquee { overflow:hidden; margin:24px calc(clamp(20px,4vw,52px) * -1) 0; padding:11px 0; border-top:1px solid rgba(255,255,255,.08); border-bottom:1px solid rgba(255,255,255,.08); background:rgba(0,0,0,.34); }
-          .c365-s6-marquee-track { display:flex; width:max-content; gap:42px; white-space:nowrap; animation:marqueeRun 30s linear infinite; }
-          .c365-s6-marquee-track span { display:inline-flex; align-items:center; gap:9px; color:rgba(255,255,255,.66); font-size:10px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
-          .c365-s6-marquee-track i { display:block; width:4px; height:4px; border-radius:50%; background:#CC0033; }
-          @keyframes c365FamilyCardIn { from { opacity:0; transform:perspective(1000px) rotateY(-8deg) translate3d(0,14px,-12px); filter:blur(3px); } to { opacity:1; transform:perspective(1000px) rotateY(0) translate3d(0,0,0); filter:blur(0); } }
-          @media (max-width:900px) { .c365-family-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .c365-family-card { aspect-ratio:1.5 / 1; } }
-          @media (max-width:640px) { .c365-s6-shell { padding:48px 18px 24px; } .c365-s6-main-title { font-size:clamp(20px,5.5vw,26px); } .c365-s6-intro-copy { font-size:13px; } .c365-s6-question-grid { grid-template-columns:minmax(0,1fr); } .c365-family-row { gap:9px; margin:22px 0 28px; } .c365-family-card { padding:6px; border-radius:7px; aspect-ratio:1.28 / 1; } .c365-family-card-index { top:8px; left:10px; } .c365-s6-closing { font-size:15px; } }
-          @media (prefers-reduced-motion:reduce) { [data-scene="6"].is-visible .c365-family-card,.c365-s6-marquee-track { animation:none !important; } .c365-family-card { transition:none !important; } }
+          .c365-s6-question p { margin:0; color:rgba(255,255,255,.84); font-size:clamp(12px,1.02vw,14px); line-height:1.62; font-weight:550; }
+          .c365-s6-question-mark { color:rgba(204,0,51,.8); font-size:12px; line-height:1.6; }
+          @keyframes c365AlbumCycle { 0% { opacity:0; transform:translate3d(34%,5%,0) rotateY(23deg) scale(.76); filter:blur(7px); } 3% { opacity:1; transform:translate3d(0,0,0) rotateY(0) scale(1); filter:blur(0); } 21% { opacity:1; transform:translate3d(0,0,0) rotateY(0) scale(1); filter:blur(0); } 24% { opacity:0; transform:translate3d(-34%,-4%,0) rotateY(-23deg) scale(.76); filter:blur(7px); } 25%,100% { opacity:0; transform:translate3d(-34%,-4%,0) rotateY(-23deg) scale(.76); filter:blur(7px); } }
+          @keyframes c365AlbumProgress { 0%,24% { opacity:.25; transform:scaleX(.35); } 3%,21% { opacity:1; transform:scaleX(1); } 25%,100% { opacity:.25; transform:scaleX(.35); } }
+          @media (max-width:900px) { .c365-s6-shell { grid-template-columns:minmax(240px,.76fr) minmax(0,1.24fr); gap:28px; padding-left:26px; padding-right:26px; } .c365-s6-question { padding:10px 0; } }
+          @media (max-width:680px) { .c365-s6-shell { min-height:auto; grid-template-columns:minmax(0,1fr); gap:22px; padding:48px 20px 56px; } .c365-s6-album-column { max-width:340px; } .c365-s6-album-stage { max-height:330px; } .c365-s6-question-heading h2 { font-size:clamp(25px,7vw,34px); } .c365-s6-question { grid-template-columns:25px minmax(0,1fr) 12px; gap:9px; padding:12px 0; } .c365-s6-question p { font-size:13px; } }
+          @media (prefers-reduced-motion:reduce) { .c365-s6-album-slide,.c365-s6-album-progress span { animation:none !important; } .c365-s6-album-slide.is-first { opacity:1; transform:none; filter:none; } }
         `}</style>
       </section>
 
@@ -878,101 +839,109 @@ export default function Home() {
 
       {/* ══════════════════════════════════════
           §10  OUR PHILOSOPHY
-          User-provided copy only; English labels are visual navigation, not replacement copy.
+          A new editorial grid, using the updated portrait artwork and supplied copy.
       ══════════════════════════════════════ */}
       <section className="c365-scene c365-s10-section" data-scene="10">
         <div className="c365-s10-ambient" aria-hidden="true" />
         <div className="c365-s10-shell">
-          <header className="c365-s10-header" data-aos="fade-up">
-            <p className="c365-s10-kicker"><span>10</span> / OUR PHILOSOPHY</p>
-            <h2 className="c365-s10-display">MORE THAN <span>GOING LIVE</span></h2>
-          </header>
-
-          <div className="c365-s10-opening-grid" data-aos="fade-up">
-            <div className="c365-s10-copy-block">
-              <p className="c365-s10-opening">จริงค่ะ ใคร ๆ ก็สามารถเปิดไลฟ์ขายของได้</p>
-              <p>และเราไม่ได้คิดว่า ทุกคนจำเป็นต้องเสียเงินเรียนเพื่อเริ่มต้นในอาชีพนี้</p>
-              <p className="c365-s10-emphasis">แต่ ระหว่าง การเปิดไลฟ์ขายของเป็น กับ การทำ Live Commerce ได้อย่างมีประสิทธิภาพนั้น  จริงๆแล้วมัน“ เป็นคนละเรื่องกัน”เลย</p>
-              <p>คนทำงานด้านนี้ไม่ได้มีหน้าที่แค่ไลฟ์ แค่พูดขายสินค้าให้จบๆไป   เริ่มจาก...แค่รู้หน้าที่ของการเป็น โฮสต์ไลฟ์ขายของที่มีคุณภาพ การเข้าใจทั้งคนดูและเข้าใจข้อมูลหลังจบไลฟ์  สำคัญคือเรื่องของจรรยาบรรณ สิทธิ กฎหมายไปจนถึงกฎของแพลตฟอร์มต่างๆ เหล่านี้เป็นแค่ส่วนเล็กๆเท่านั้นเอง</p>
-            </div>
+          <div className="c365-s10-overline">
+            <span>10 / OUR PHILOSOPHY</span>
+            <span className="c365-s10-overline-rule" aria-hidden="true" />
           </div>
 
-          <div className="c365-s10-founder-grid">
-            <div className="c365-s10-founder" data-aos="fade-up">
-              <p className="c365-s10-section-label">WHY I STARTED</p>
-              <p className="c365-s10-founder-lead">ตอนที่ตัดสินใจจะทำ..ไม่รู้หรอกค่ะว่าจะขายคอร์สได้มากน้อยแค่ไหน</p>
-              <p>คิดแค่ว่า คนที่เข้ามา..เค้าจะต้องได้อะไรที่เอากลับไปใช้ได้จริงๆ และมันเป็นประโยชน์กับเค้า</p>
-              <p>ส่วนตัวมีความเชื่อว่า การมีความรู้ในพื้นฐานของเรื่องนั้นๆก่อน  มันคล้ายกับการที่ลงเสาเข็มสร้างบ้าน โดยเฉพาะในเรื่องกฎหมายและความรับผิดชอบ ควรเป็นสิ่งที่ให้ทุกคนเข้าถึงได้</p>
+          <div className="c365-s10-hero-grid">
+            <div className="c365-s10-opening-copy" data-aos="fade-up">
+              <p className="c365-s10-opening">
+                จริงค่ะ ใคร ๆ ก็สามารถเปิดไลฟ์ขายของได้ และเราไม่ได้คิดว่าทุกคนจำเป็นต้องเสียเงินเรียนเพื่อเริ่มต้นอาชีพนี้
+              </p>
+              <p className="c365-s10-contrast">
+                แต่สิ่งที่เราอยากชวนมองคือ การเปิดไลฟ์เป็น กับการทำ Live Commerce อย่างมีประสิทธิภาพ เป็นคนละเรื่องกัน
+              </p>
             </div>
-            <div className="c365-s10-photo-stage" data-aos="fade-left" data-aos-delay="120">
-              <div className="c365-s10-photo-frame" aria-hidden="true" />
+            <div className="c365-s10-portrait-stage" data-aos="fade-left" data-aos-delay="100">
+              <div className="c365-s10-portrait-glow" aria-hidden="true" />
               <img
-                src="https://ik.imagekit.io/creatr365/Elegant%20Garden%20Lounge%20Portrait.png"
-                alt="Creatr365 portrait"
+                src="/section10-picture.png"
+                alt="ผู้ก่อตั้ง Creatr365 กำลังสื่อสารผ่านไมโครโฟน"
                 loading="lazy"
                 decoding="async"
               />
+              <span className="c365-s10-portrait-index" aria-hidden="true">CREATR365 / THE VOICE BEHIND THE WORK</span>
             </div>
           </div>
 
-          <div className="c365-s10-content-row" data-aos="fade-up">
-            <div className="c365-s10-content-label">
-              <p className="c365-s10-section-label">KNOWLEDGE SHOULD BE ACCESSIBLE</p>
+          <div className="c365-s10-work-statement" data-aos="fade-up">
+            <span className="c365-s10-marker">01</span>
+            <p>
+              คนทำงานด้านนี้ไม่ได้มีหน้าที่เพียงพูดขายสินค้า แต่ต้องเข้าใจผู้บริโภค สื่อสารข้อมูลอย่างถูกต้อง มีจรรยาบรรณ รู้กฎของแพลตฟอร์ม ควบคุมสถานการณ์หน้ากล้อง อ่านผลลัพธ์ และทำงานร่วมกับแบรนด์ได้
+            </p>
+          </div>
+
+          <div className="c365-s10-learning-grid" data-aos="fade-up">
+            <div className="c365-s10-learning-column">
+              <span className="c365-s10-marker">02</span>
+              <p>
+                เราเชื่อว่าความรู้พื้นฐาน โดยเฉพาะเรื่องกฎหมายและความรับผิดชอบ ควรเป็นสิ่งที่ทุกคนเข้าถึงได้ จึงมีเนื้อหาฟรีให้เรียนรู้โดยไม่จำเป็นต้องซื้อคอร์ส
+              </p>
             </div>
-            <div className="c365-s10-content-copy">
-              <p>Creatr365 มีเนื้อหาให้เรียนรู้โดยได้ไม่จำเป็นต้องซื้อคอร์ส ก็สามารถเข้าถึงความรู้เรื่องกฎหมาย จรรยาบรรณ ความรับผิดชอบได้และอื่นๆได้  ส่วนคนที่อยากทำอาชีพนี้ ก็ต้องรู้ว่าความรับผิดชอบ หรือ การพูดขายของในไลฟ์ที่นั้น มีผลต่อผู้บริโภคขนาดไหน</p>
-              <p>เพราะเจนอยากให้คนที่เข้ามาตรงนี้  “มีโอกาส” แม้เขาอาจยังไม่พร้อมในหลักสูตรที่มีค่าใช้จ่าย</p>
-              <p className="c365-s10-highlight">ทุกคนมีสิทธิ์เริ่มต้นได้ โดยไม่จำเป็นต้องมีต้นทุนชีวิตเท่ากัน แต่ทุกคนควรมีโอกาสพัฒนาตัวเองให้ดีกว่าเมื่อวาน</p>
-              <p>และวันหนึ่งเมื่อเขาสะดวก หรือ มีรายได้  พร้อมที่จะลงทุนในความรู้เพิ่มเติม เขาสามารถกลับมาเรียนต่อได้โดยไม่รู้สึกว่า ที่ผ่านมาไม่มีคุณค่า</p>
+            <div className="c365-s10-learning-column">
+              <span className="c365-s10-marker">03</span>
+              <p>
+                ส่วนหลักสูตรที่มีค่าใช้จ่าย คือการลงทุนเพื่อพัฒนาทักษะให้ลึกขึ้น มีโครงสร้างการเรียนรู้ การฝึกฝน และการประเมินผลที่เป็นระบบมากขึ้น
+              </p>
             </div>
           </div>
 
-          <div className="c365-s10-content-row" data-aos="fade-up">
-            <div className="c365-s10-content-label">
-              <p className="c365-s10-section-label">INVEST IN PROFESSIONAL GROWTH</p>
-            </div>
-            <div className="c365-s10-content-copy">
-              <p>ส่วนหลักสูตรที่มีค่าใช้จ่าย คือการลงทุนเพื่อพัฒนาทักษะให้ลึกขึ้น มีโครงสร้างการเรียนรู้ การฝึกฝน และการประเมินผลที่เป็นระบบมากขึ้น</p>
-              <p>เราไม่ได้บอกว่าทุกคนต้องเรียน และไม่ได้บอกว่าคนที่ไม่ได้เรียนจะขายของเป็นไม่เป็น</p>
-              <p>เราเพียงเชื่อว่า หากต้องการทำสิ่งหนึ่งให้เป็นอาชีพ เราควรให้คุณค่ากับความรู้ ความรับผิดชอบ และการพัฒนาตัวเองในอาชีพนั้นด้วย</p>
-            </div>
+          <div className="c365-s10-belief-grid" data-aos="fade-up">
+            <p className="c365-s10-not-required">
+              เราไม่ได้บอกว่าทุกคนต้องเรียน และไม่ได้บอกว่าคนที่ไม่ได้เรียนจะขายของไม่เป็น
+            </p>
+            <p className="c365-s10-belief">
+              เราเพียงเชื่อว่า หากต้องการทำสิ่งหนึ่งให้เป็นอาชีพ เราควรให้คุณค่ากับความรู้ ความรับผิดชอบ และการพัฒนาตัวเองในอาชีพนั้นด้วย
+            </p>
           </div>
 
-          <p className="c365-s10-final-statement" data-aos="fade-up">
-            เพราะการทำให้ขายได้เป็นเรื่องหนึ่ง แต่การทำให้ดี ถูกต้อง และเติบโตได้อย่างยั่งยืน เป็นอีกเรื่องหนึ่งค่ะ
-          </p>
+          <footer className="c365-s10-closing" data-aos="fade-up">
+            <p>
+              เพราะการทำให้ขายได้เป็นเรื่องหนึ่ง แต่การทำให้ดี ถูกต้อง และเติบโตได้อย่างยั่งยืน เป็นอีกเรื่องหนึ่งค่ะ
+            </p>
+            <a href="https://www.ideas365.space/about_live.html" target="_blank" rel="noreferrer">
+              รู้จักคนเบื้องหลัง Creatr365 <span aria-hidden="true">↗</span>
+            </a>
+          </footer>
         </div>
 
         <style>{`
-          .c365-s10-section { position:relative; min-height:100vh; overflow:hidden; isolation:isolate; background:#080808; color:#fff; padding:clamp(56px,6.5vw,82px) clamp(20px,6vw,84px) clamp(64px,7vw,90px); box-sizing:border-box; }
-          .c365-s10-ambient { position:absolute; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at 80% 18%,rgba(204,0,51,.1),transparent 38%),linear-gradient(135deg,rgba(255,255,255,.015),transparent 52%); }
+          .c365-s10-section { position:relative; min-height:100vh; overflow:hidden; isolation:isolate; background:#080808; color:#fff; padding:clamp(54px,6.5vw,84px) clamp(20px,5.8vw,82px) clamp(62px,7vw,92px); box-sizing:border-box; }
+          .c365-s10-ambient { position:absolute; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at 78% 17%,rgba(204,0,51,.12),transparent 34%),linear-gradient(135deg,rgba(255,255,255,.018),transparent 56%); }
           .c365-s10-shell { position:relative; width:min(1240px,100%); margin:0 auto; }
-          .c365-s10-kicker { margin:0; color:rgba(255,255,255,.46); font-size:9px; font-weight:900; letter-spacing:.3em; text-transform:uppercase; }
-          .c365-s10-kicker span { color:#CC0033; }
-          .c365-s10-display { margin:12px 0 0; color:#fff; font-size:clamp(27px,3.4vw,44px); line-height:1; font-weight:900; letter-spacing:-.04em; text-transform:uppercase; }
-          .c365-s10-display span { color:#CC0033; }
-          .c365-s10-opening-grid { display:block; max-width:1040px; margin-top:clamp(28px,3.8vw,48px); }
-          .c365-s10-founder-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(260px,.65fr); gap:clamp(28px,4.6vw,66px); align-items:center; margin-top:clamp(30px,4vw,48px); }
-          .c365-s10-copy-block { min-width:0; }
-          .c365-s10-copy-block p,.c365-s10-founder p,.c365-s10-content-copy p { margin:0 0 14px; color:rgba(255,255,255,.78); font-size:clamp(14px,1.08vw,16px); line-height:1.85; }
-          .c365-s10-copy-block p:last-child,.c365-s10-founder p:last-child,.c365-s10-content-copy p:last-child { margin-bottom:0; }
-          .c365-s10-copy-block .c365-s10-opening { color:#fff; font-size:clamp(18px,1.6vw,23px); font-weight:850; line-height:1.5; }
-          .c365-s10-copy-block .c365-s10-emphasis { color:#fff; font-weight:750; padding-left:15px; border-left:2px solid #CC0033; }
-          .c365-s10-photo-stage { position:relative; width:100%; max-width:400px; justify-self:end; padding:8px; box-sizing:border-box; }
-          .c365-s10-photo-frame { position:absolute; inset:0 0 0 10px; border:1px solid rgba(255,255,255,.22); transform:rotate(1.5deg); transition:transform .9s cubic-bezier(.16,1,.3,1); }
-          [data-scene="10"].is-visible .c365-s10-photo-frame { transform:rotate(0); }
-          .c365-s10-photo-stage img { position:relative; display:block; width:100%; height:auto; max-height:600px; object-fit:contain; object-position:center; }
-          .c365-s10-founder { min-width:0; margin:0; padding:22px 26px 24px; border-left:2px solid #CC0033; background:rgba(255,255,255,.035); }
-          .c365-s10-section-label { margin:0 0 12px; color:#CC0033 !important; font-size:9px !important; font-weight:900; letter-spacing:.22em; line-height:1.5 !important; text-transform:uppercase; }
-          .c365-s10-founder .c365-s10-founder-lead { color:#fff; font-size:clamp(17px,1.5vw,21px); font-weight:800; line-height:1.55; }
-          .c365-s10-content-row { display:grid; grid-template-columns:minmax(180px,.55fr) minmax(0,1.45fr); gap:clamp(24px,5vw,70px); padding:clamp(25px,3.3vw,40px) 0; border-top:1px solid rgba(255,255,255,.13); }
-          .c365-s10-content-label { padding-top:3px; }
-          .c365-s10-content-copy { min-width:0; }
-          .c365-s10-content-copy .c365-s10-highlight { color:#fff; font-weight:800; padding-left:15px; border-left:2px solid #CC0033; }
-          .c365-s10-final-statement { margin:clamp(24px,3.5vw,42px) 0 0; padding:20px 0 0; border-top:2px solid #CC0033; color:#fff; font-size:clamp(16px,1.5vw,21px); line-height:1.65; font-weight:800; }
-          @media (max-width:900px) { .c365-s10-founder-grid { grid-template-columns:minmax(0,1fr); } .c365-s10-photo-stage { max-width:460px; justify-self:center; } .c365-s10-photo-stage img { max-height:540px; } }
-          @media (max-width:640px) { .c365-s10-section { padding:48px 18px 62px; } .c365-s10-display { font-size:clamp(25px,7vw,34px); } .c365-s10-content-row { grid-template-columns:minmax(0,1fr); gap:10px; } .c365-s10-founder { padding:18px 18px 20px; } }
-          @media (prefers-reduced-motion:reduce) { .c365-s10-photo-frame { transition:none !important; } }
+          .c365-s10-overline { display:flex; align-items:center; gap:22px; color:rgba(255,255,255,.42); font-size:9px; font-weight:900; letter-spacing:.28em; text-transform:uppercase; }
+          .c365-s10-overline-rule { display:block; width:clamp(45px,8vw,110px); height:1px; background:linear-gradient(90deg,#CC0033,rgba(204,0,51,0)); }
+          .c365-s10-hero-grid { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr); gap:clamp(30px,5vw,68px); align-items:center; margin-top:clamp(22px,3.2vw,40px); }
+          .c365-s10-opening-copy { min-width:0; padding:clamp(8px,1.5vw,18px) 0; }
+          .c365-s10-opening { margin:0; max-width:720px; color:#fff; font-size:clamp(21px,2.25vw,30px); line-height:1.5; font-weight:780; letter-spacing:-.025em; }
+          .c365-s10-contrast { margin:clamp(24px,3.2vw,40px) 0 0; max-width:690px; padding-left:18px; border-left:2px solid #CC0033; color:rgba(255,255,255,.78); font-size:clamp(16px,1.45vw,20px); line-height:1.72; font-weight:650; }
+          .c365-s10-portrait-stage { position:relative; min-width:0; height:clamp(360px,42vw,540px); display:flex; align-items:flex-end; justify-content:center; }
+          .c365-s10-portrait-glow { position:absolute; inset:12% 5% 0; background:radial-gradient(ellipse at 50% 65%,rgba(255,255,255,.12),rgba(204,0,51,.055) 42%,transparent 72%); filter:blur(20px); }
+          .c365-s10-portrait-stage img { position:relative; z-index:1; display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 20px 26px rgba(0,0,0,.35)); }
+          .c365-s10-portrait-index { position:absolute; z-index:2; right:0; bottom:7px; color:rgba(255,255,255,.35); font-size:7px; font-weight:900; letter-spacing:.2em; text-align:right; }
+          .c365-s10-work-statement { display:grid; grid-template-columns:38px minmax(0,1fr); gap:16px; align-items:start; margin-top:clamp(20px,3vw,38px); padding:clamp(20px,2.8vw,34px) 0; border-top:1px solid rgba(255,255,255,.16); border-bottom:1px solid rgba(255,255,255,.16); }
+          .c365-s10-marker { display:inline-block; padding-top:5px; color:#CC0033; font-size:9px; font-weight:900; letter-spacing:.12em; }
+          .c365-s10-work-statement p { margin:0; max-width:1100px; color:rgba(255,255,255,.87); font-size:clamp(16px,1.45vw,20px); line-height:1.82; font-weight:600; }
+          .c365-s10-learning-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(26px,4.2vw,58px); margin-top:clamp(12px,2.5vw,28px); }
+          .c365-s10-learning-column { display:grid; grid-template-columns:30px minmax(0,1fr); gap:12px; align-items:start; padding:clamp(16px,2.1vw,25px) 0; }
+          .c365-s10-learning-column + .c365-s10-learning-column { border-left:1px solid rgba(255,255,255,.12); padding-left:clamp(20px,3vw,42px); }
+          .c365-s10-learning-column p { margin:0; color:rgba(255,255,255,.72); font-size:clamp(14px,1.18vw,16px); line-height:1.85; }
+          .c365-s10-belief-grid { display:grid; grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr); gap:clamp(24px,4vw,56px); align-items:center; margin-top:clamp(12px,2vw,24px); padding:clamp(22px,3vw,34px) 0; border-top:1px solid rgba(255,255,255,.12); }
+          .c365-s10-not-required { margin:0; color:rgba(255,255,255,.54); font-size:clamp(14px,1.12vw,16px); line-height:1.8; }
+          .c365-s10-belief { margin:0; padding-left:18px; border-left:2px solid #CC0033; color:#fff; font-size:clamp(17px,1.55vw,21px); line-height:1.75; font-weight:750; }
+          .c365-s10-closing { display:flex; align-items:flex-end; justify-content:space-between; gap:25px; flex-wrap:wrap; margin-top:clamp(10px,2vw,20px); padding-top:clamp(20px,2.8vw,32px); border-top:2px solid #CC0033; }
+          .c365-s10-closing p { max-width:900px; margin:0; color:#fff; font-size:clamp(19px,1.9vw,25px); line-height:1.55; font-weight:850; letter-spacing:-.02em; }
+          .c365-s10-closing a { display:inline-flex; align-items:center; gap:8px; color:rgba(255,255,255,.55); font-size:11px; line-height:1.5; text-decoration:none; border-bottom:1px solid rgba(204,0,51,.65); padding:0 0 5px; transition:color .25s ease,border-color .25s ease; white-space:nowrap; }
+          .c365-s10-closing a:hover { color:#fff; border-color:#CC0033; }
+          .c365-s10-closing a span { color:#CC0033; }
+          @media (max-width:820px) { .c365-s10-hero-grid { grid-template-columns:minmax(0,1fr) minmax(220px,.7fr); gap:22px; } .c365-s10-portrait-stage { height:390px; } .c365-s10-belief-grid { grid-template-columns:minmax(0,1fr); gap:16px; } }
+          @media (max-width:640px) { .c365-s10-section { padding:48px 18px 60px; } .c365-s10-hero-grid { grid-template-columns:minmax(0,1fr); gap:12px; } .c365-s10-opening { font-size:22px; } .c365-s10-contrast { margin-top:22px; font-size:16px; } .c365-s10-portrait-stage { height:360px; max-width:420px; justify-self:center; width:100%; } .c365-s10-work-statement { grid-template-columns:25px minmax(0,1fr); gap:10px; } .c365-s10-learning-grid { grid-template-columns:minmax(0,1fr); gap:0; } .c365-s10-learning-column + .c365-s10-learning-column { border-left:0; border-top:1px solid rgba(255,255,255,.1); padding-left:0; } .c365-s10-closing { align-items:flex-start; flex-direction:column; } .c365-s10-closing p { font-size:20px; } }
         `}</style>
       </section>
 
@@ -1198,204 +1167,101 @@ export default function Home() {
 
       {/* ══════════════════════════════════════
           §12  WHY CREATR365 IS DIFFERENT
-          Editorial comparison — same source data, new visual grammar.
-          No table/card UI: each point reads like a magazine spread.
+          A compact laptop scene with five floating learning elements; no comparison table.
       ══════════════════════════════════════ */}
-      <section
-        className="c365-scene"
-        data-scene="12"
-        style={{
-          position: 'relative',
-          minHeight: '100vh',
-          background: '#080808',
-          color: '#fff',
-          padding: 'clamp(76px,10vw,140px) clamp(20px,6vw,88px)',
-          boxSizing: 'border-box',
-          display: 'flex',
-          alignItems: 'center',
-          overflow: 'hidden',
-        }}
-      >
-        {/* Quiet registration line — keeps the section visually connected to the cinematic system. */}
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            top: 'clamp(26px,4vw,52px)',
-            left: 'clamp(20px,6vw,88px)',
-            right: 'clamp(20px,6vw,88px)',
-            height: 1,
-            background: 'rgba(255,255,255,.09)',
-          }}
-        />
+      <section className="c365-scene c365-difference-section" data-scene="12">
+        <div className="c365-difference-ambient" aria-hidden="true" />
+        <div className="c365-difference-shell">
+          <header className="c365-difference-header" data-aos="fade-up">
+            <p>12 / THE DIFFERENCE</p>
+            <h2>WHY CREATR<span>365</span>?</h2>
+          </header>
 
-        <div style={{ width: '100%', maxWidth: 1180, margin: '0 auto' }}>
-          <div
-            data-aos="fade-up"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'minmax(0,1fr) minmax(180px,.42fr)',
-              gap: 'clamp(28px,7vw,120px)',
-              alignItems: 'end',
-              marginBottom: 'clamp(54px,8vw,96px)',
-            }}
-          >
-            <div>
-              <p
-                style={{
-                  margin: 0,
-                  color: RED,
-                  fontSize: 10,
-                  fontWeight: 900,
-                  letterSpacing: '.42em',
-                  textTransform: 'uppercase',
-                }}
-              >
-                12 / THE DIFFERENCE
-              </p>
-              <h2
-                className="c365-h-nodefault"
-                style={{
-                  margin: '18px 0 0',
-                  fontSize: 'clamp(3rem,7vw,7rem)',
-                  lineHeight: '.88',
-                  fontWeight: 900,
-                  letterSpacing: '-.055em',
-                  textTransform: 'uppercase',
-                }}
-              >
-                WHY
-                <br />
-                CREATR<span style={{ color: RED }}>365</span>?
-              </h2>
+          <div className="c365-difference-stage">
+            <div className="c365-difference-device" data-aos="zoom-in" data-aos-delay="100">
+              <div className="c365-difference-screen-shell">
+                <span className="c365-difference-camera" aria-hidden="true" />
+                <div className="c365-difference-screen">
+                  <div className="c365-difference-screen-copy">
+                    <p>คุณไม่จำเป็นต้องเสียเงิน เพื่อซื้อความสามารถแบบสำเร็จรูป...จากเรา</p>
+                    <p className="c365-difference-screen-small">— เพราะเราก็ไม่มีขาย</p>
+                    <p className="c365-difference-screen-question">แต่ถ้าคุณต้องการ “ลงทุน” เพื่อพัฒนาความสามารถของตัวเอง ?</p>
+                    <p className="c365-difference-screen-invite">“มาเรียนรู้ไปด้วยกันนะคะ”</p>
+                  </div>
+                </div>
+              </div>
+              <div className="c365-difference-laptop-base" aria-hidden="true">
+                <span />
+              </div>
             </div>
 
-            <p
-              style={{
-                margin: 0,
-                color: 'rgba(255,255,255,.46)',
-                fontSize: 'clamp(11px,1vw,13px)',
-                lineHeight: 1.8,
-                letterSpacing: '.02em',
-                maxWidth: 300,
-              }}
-            >
-              ไม่ใช่แค่เรียนให้ทำได้
-              <br />
-              แต่เรียนให้เข้าใจว่า
-              <br />
-              <span style={{ color: '#fff' }}>ทำไมมันถึงได้ผล</span>
-            </p>
-          </div>
-
-          <div style={{ borderTop: '1px solid rgba(255,255,255,.18)' }}>
-            {WHY.map((row, i) => (
+            {[
+              { title: 'Structure', detail: 'เส้นทางความรู้ที่จัดลำดับถูกต้อง' },
+              { title: 'Understanding', detail: 'เข้าใจว่าทำไมจึงต้องทำแบบนั้น' },
+              { title: 'Practice', detail: 'มีโอกาสฝึกและนำไปใช้จริง' },
+              { title: 'Feedback', detail: 'รู้ว่าตัวเองทำได้ดีตรงไหนและต้องปรับอะไร' },
+              { title: 'Evidence', detail: 'มีผลงานหรือผลประเมินที่แสดงความสามารถได้' }
+            ].map((item, i) => (
               <div
-                key={i}
+                className={`c365-difference-node c365-difference-node-${i + 1}`}
+                key={item.title}
                 data-aos="fade-up"
-                data-aos-delay={String(100 + i * 90)}
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'clamp(42px,6vw,76px) minmax(0,1fr) minmax(0,1fr)',
-                  borderBottom: '1px solid rgba(255,255,255,.1)',
-                  minHeight: 'clamp(150px,18vh,205px)',
-                }}
+                data-aos-delay={String(160 + i * 90)}
+                style={{ ['--node-delay' as any]: `${i * -1.1}s` }}
               >
-                <div
-                  style={{
-                    padding: 'clamp(20px,2.4vw,34px) 0',
-                    color: RED,
-                    fontSize: 10,
-                    fontWeight: 900,
-                    letterSpacing: '.18em',
-                  }}
-                >
-                  {String(i + 1).padStart(2, '0')}
-                </div>
-
-                <div
-                  style={{
-                    padding: 'clamp(20px,2.4vw,34px) clamp(16px,3vw,42px) clamp(20px,2.4vw,34px) 0',
-                    borderRight: '1px solid rgba(255,255,255,.1)',
-                  }}
-                >
-                  <p
-                    style={{
-                      margin: 0,
-                      color: 'rgba(255,255,255,.34)',
-                      fontSize: 'clamp(15px,1.8vw,22px)',
-                      lineHeight: 1.35,
-                    }}
-                  >
-                    {row.them}
-                  </p>
-                </div>
-
-                <div
-                  style={{
-                    padding: 'clamp(20px,2.4vw,34px) 0 clamp(20px,2.4vw,34px) clamp(16px,3vw,42px)',
-                  }}
-                >
-                  <p
-                    style={{
-                      margin: 0,
-                      color: '#fff',
-                      fontSize: 'clamp(15px,1.8vw,22px)',
-                      lineHeight: 1.35,
-                      fontWeight: 700,
-                    }}
-                  >
-                    {row.us}
-                  </p>
-                </div>
+                <span className="c365-difference-node-number">0{i + 1}</span>
+                <strong>{item.title}</strong>
+                <p>{item.detail}</p>
               </div>
             ))}
           </div>
 
-          <div
-            data-aos="fade-up"
-            data-aos-delay="360"
-            style={{
-              marginTop: 'clamp(38px,5vw,64px)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 20,
-              flexWrap: 'wrap',
-            }}
-          >
-            <p
-              style={{
-                margin: 0,
-                color: 'rgba(255,255,255,.28)',
-                fontSize: 9,
-                fontWeight: 800,
-                letterSpacing: '.28em',
-                textTransform: 'uppercase',
-              }}
-            >
-              FRAMEWORK / PRACTICE / DATA / AI-READY
-            </p>
-            <Link
-              to="/courses"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 10,
-                color: '#fff',
-                fontSize: 11,
-                fontWeight: 800,
-                letterSpacing: '.12em',
-                textTransform: 'uppercase',
-                textDecoration: 'none',
-                borderBottom: `1px solid ${RED}`,
-                paddingBottom: 7,
-              }}
-            >
-              Explore the curriculum <ArrowRight size={14} />
-            </Link>
+          <div className="c365-difference-footer" data-aos="fade-up">
+            <span>FRAMEWORK / PRACTICE / DATA / AI-READY</span>
+            <Link to="/courses">Explore the curriculum <ArrowRight size={13} /></Link>
           </div>
         </div>
+
+        <style>{`
+          .c365-difference-section { position:relative; min-height:100vh; overflow:hidden; isolation:isolate; background:#080808; color:#fff; padding:clamp(58px,7vw,92px) clamp(20px,5vw,72px) clamp(42px,5vw,64px); box-sizing:border-box; }
+          .c365-difference-ambient { position:absolute; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at 50% 48%,rgba(204,0,51,.11),transparent 43%),linear-gradient(145deg,rgba(255,255,255,.018),transparent 58%); }
+          .c365-difference-shell { width:min(1180px,100%); margin:0 auto; }
+          .c365-difference-header { position:relative; z-index:2; display:flex; align-items:baseline; justify-content:space-between; gap:24px; margin-bottom:clamp(12px,2vw,22px); }
+          .c365-difference-header p { margin:0; color:rgba(255,255,255,.4); font-size:9px; font-weight:900; letter-spacing:.28em; text-transform:uppercase; }
+          .c365-difference-header h2 { margin:0; color:#fff; font-size:clamp(22px,3vw,36px); line-height:1; font-weight:900; letter-spacing:-.04em; text-transform:uppercase; }
+          .c365-difference-header h2 span { color:#CC0033; }
+          .c365-difference-stage { position:relative; width:100%; min-height:clamp(500px,49vw,590px); display:flex; align-items:center; justify-content:center; perspective:1400px; }
+          .c365-difference-device { position:relative; z-index:1; width:min(660px,62%); transform:translateY(6px) rotateX(1deg); filter:drop-shadow(0 28px 34px rgba(0,0,0,.48)); }
+          .c365-difference-screen-shell { position:relative; padding:12px 12px 13px; border:1px solid rgba(255,255,255,.24); border-bottom:2px solid rgba(255,255,255,.12); border-radius:11px 11px 5px 5px; background:linear-gradient(145deg,#303030,#090909 25%,#161616); box-shadow:0 0 0 1px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.16); }
+          .c365-difference-camera { position:absolute; z-index:3; top:4px; left:50%; width:3px; height:3px; border-radius:50%; background:#666; box-shadow:0 0 0 1px rgba(255,255,255,.08); }
+          .c365-difference-screen { position:relative; aspect-ratio:16 / 9; overflow:hidden; display:flex; align-items:center; justify-content:center; padding:clamp(16px,3vw,38px); box-sizing:border-box; background:radial-gradient(ellipse at 50% 45%,rgba(204,0,51,.11),transparent 54%),linear-gradient(135deg,#060606,#111 55%,#080808); border:1px solid rgba(255,255,255,.08); }
+          .c365-difference-screen::before { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(120deg,rgba(255,255,255,.055),transparent 32%,transparent 72%,rgba(255,255,255,.025)); }
+          .c365-difference-screen-copy { position:relative; width:min(620px,100%); padding:clamp(15px,2.5vw,28px); border:1px solid rgba(204,0,51,.85); border-left:3px solid #CC0033; background:rgba(0,0,0,.32); box-shadow:0 0 30px rgba(204,0,51,.08); }
+          .c365-difference-screen-copy p { margin:0; color:#fff; font-size:clamp(12px,1.35vw,17px); line-height:1.65; font-weight:650; }
+          .c365-difference-screen-copy .c365-difference-screen-small { margin-top:4px; color:rgba(255,255,255,.56); font-size:clamp(10px,.95vw,12px); }
+          .c365-difference-screen-copy .c365-difference-screen-question { margin-top:clamp(12px,2vw,22px); color:#fff; font-size:clamp(13px,1.55vw,19px); font-weight:800; }
+          .c365-difference-screen-copy .c365-difference-screen-invite { margin-top:8px; color:#CC0033; font-size:clamp(12px,1.25vw,16px); font-weight:850; }
+          .c365-difference-laptop-base { position:relative; width:110%; height:clamp(17px,2.5vw,27px); margin:0 -5%; border:1px solid rgba(255,255,255,.18); border-top:0; background:linear-gradient(180deg,#a5a5a5 0%,#373737 26%,#101010 70%,#050505 100%); clip-path:polygon(4.5% 0,95.5% 0,100% 100%,0 100%); }
+          .c365-difference-laptop-base span { position:absolute; top:0; left:42%; width:16%; height:5px; border-radius:0 0 6px 6px; background:linear-gradient(180deg,#555,#181818); }
+          .c365-difference-node { position:absolute; z-index:3; width:min(205px,21%); padding:12px 14px 13px; box-sizing:border-box; border-top:1px solid rgba(255,255,255,.23); border-left:2px solid #CC0033; background:rgba(7,7,7,.88); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); animation:c365DifferenceFloat 7.5s ease-in-out infinite alternate; animation-delay:var(--node-delay,0s); }
+          .c365-difference-node-number { display:block; margin-bottom:5px; color:#CC0033; font-size:8px; font-weight:900; letter-spacing:.18em; }
+          .c365-difference-node strong { display:block; color:#fff; font-size:clamp(10px,.95vw,12px); line-height:1.2; font-weight:900; letter-spacing:.04em; text-transform:uppercase; }
+          .c365-difference-node p { margin:6px 0 0; color:rgba(255,255,255,.62); font-size:clamp(10px,.88vw,11px); line-height:1.55; }
+          .c365-difference-node-1 { top:5%; left:2%; }
+          .c365-difference-node-2 { top:5%; right:2%; }
+          .c365-difference-node-3 { top:51%; left:0; }
+          .c365-difference-node-4 { top:51%; right:0; }
+          .c365-difference-node-5 { bottom:1%; left:50%; transform:translateX(-50%); animation-name:c365DifferenceFloatCenter; }
+          @keyframes c365DifferenceFloat { from { translate:0 0; } to { translate:0 -8px; } }
+          @keyframes c365DifferenceFloatCenter { from { translate:-50% 0; } to { translate:-50% -8px; } }
+          .c365-difference-footer { display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-top:clamp(8px,1.5vw,18px); padding-top:17px; border-top:1px solid rgba(255,255,255,.1); }
+          .c365-difference-footer > span { color:rgba(255,255,255,.3); font-size:8px; font-weight:850; letter-spacing:.24em; }
+          .c365-difference-footer a { display:inline-flex; align-items:center; gap:8px; color:rgba(255,255,255,.75); font-size:10px; font-weight:800; letter-spacing:.1em; text-decoration:none; border-bottom:1px solid #CC0033; padding-bottom:6px; }
+          .c365-difference-footer a:hover { color:#fff; }
+          @media (max-width:760px) { .c365-difference-header { align-items:flex-start; flex-direction:column; gap:12px; } .c365-difference-stage { min-height:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; padding:12px 0 5px; } .c365-difference-device { grid-column:1 / -1; grid-row:1; width:94%; max-width:580px; justify-self:center; margin:12px 0 18px; } .c365-difference-node { position:relative; inset:auto !important; width:100%; min-height:83px; animation:none; transform:none !important; padding:11px 12px; } .c365-difference-node-5 { grid-column:1 / -1; width:calc(50% - 6px); justify-self:center; } .c365-difference-screen { padding:12px; } .c365-difference-screen-copy { padding:13px; } .c365-difference-screen-copy p { font-size:12px; } .c365-difference-screen-copy .c365-difference-screen-question { font-size:13px; } }
+          @media (max-width:430px) { .c365-difference-node { min-height:98px; } .c365-difference-node strong { font-size:10px; } .c365-difference-node p { font-size:9px; } .c365-difference-screen-copy { padding:10px; } .c365-difference-screen-copy p { font-size:10px; } .c365-difference-screen-copy .c365-difference-screen-question { font-size:11px; } }
+          @media (prefers-reduced-motion:reduce) { .c365-difference-node { animation:none !important; } }
+        `}</style>
       </section>
 
       {/* ══════════════════════════════════════
