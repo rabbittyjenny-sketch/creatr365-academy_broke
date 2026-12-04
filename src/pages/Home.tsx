@@ -759,128 +759,137 @@ export default function Home() {
       </section>
        
       {/* ═════════════════════════════════════
-          §6  THE NEXT STEP
-          Audience qualification + four existing framed learning formats.
+          §6  WELCOME TO CREATR365'S FAMILY
+          Editorial split layout: four learning visuals + flowing copy.
       ═════════════════════════════════════ */}
-      <section className="c365-scene c365-s6-section" data-scene="6" style={{ position: 'relative', minHeight: '100vh', overflow: 'hidden' }}>
+      <section
+        className="c365-scene c365-s6-section"
+        data-scene="6"
+        aria-labelledby="c365-s6-title"
+        style={{ position: 'relative', minHeight: '100svh', overflow: 'hidden' }}
+      >
         <div ref={familyBgRef} className="c365-s6-background" aria-hidden="true">
           <div className="c365-scene-bg-reveal">
             <img
               className="c365-motion-bg-slow"
               src="/images/Team-work1.jpg"
               alt=""
-              style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'left center' }}
+              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
             />
           </div>
         </div>
         <div className="c365-s6-overlay" aria-hidden="true" />
 
         <div className="c365-s6-shell">
-          <header className="c365-s6-intro" data-aos="fade-up">
-            <p className="c365-s6-kicker"><span>06</span> / THE NEXT STEP</p>
-            <h2 className="c365-s6-main-title">
-              คุณไม่จำเป็นต้องเสียเงินเพื่อแลกกับการได้รู้แค่ว่า “จะต้อง..เปิดไลฟ์อย่างไร”
-            </h2>
-            <p className="c365-s6-intro-copy">
-              หากคุณอาจต้องการแค่ไลฟ์ขายสินค้าของตัวเองเป็นครั้งคราว/ไม่ได้ต้องการทำอาชีพไลฟ์ขายของเป็นอาชีพจริงจัง เพราะความรู้บางอย่าง...ก็มีให้เรียนฟรีเยอะแยะ ในโลกออนไลน์
-            </p>
-          </header>
-
-          <div className="c365-family-row" aria-label="Creatr365 learning formats">
-            {[
-              '/images/pro-course-online.png',
-              '/images/pro-workshop-liveclass.png',
-              '/images/pro-AI-tech.png',
-              '/images/pro-community.png'
-            ].map((src, i) => (
-              <div
-                key={src}
-                className="c365-family-card"
-                data-aos="zoom-in"
-                data-aos-delay={String(i * 100 + 80)}
-                style={{ ['--card-index' as any]: i }}
-              >
-                <span className="c365-family-card-index">0{i + 1}</span>
-                <div className="c365-family-card-inner">
-                  <img src={src} alt="" loading="lazy" decoding="async" />
-                </div>
-                <span className="c365-family-card-edge" aria-hidden="true" />
-              </div>
-            ))}
-          </div>
-
-          <div className="c365-s6-intentions">
-            <div className="c365-s6-question-heading" data-aos="fade-up">
-              <p className="c365-s6-kicker">IF YOU SEE YOURSELF HERE</p>
-              <h3>ถ้าคุณกำลังมีความคิดว่า...........</h3>
-            </div>
-
-            <div className="c365-s6-question-grid">
+          <div className="c365-s6-layout">
+            <div className="c365-s6-gallery" aria-label="รูปแบบการเรียนรู้และชุมชน Creatr365">
               {[
-                'ฉันอยากเป็นแม่ค้าขายของในไลฟ์ เป็น Live Host',
-                'ฉันอยากให้แบรนด์ดังๆจ้างฉันไปไลฟ์เยอะๆ',
-                'ฉันอยากมีรายได้จากการไลฟ์ขายของอย่างจริงจัง',
-                'ฉันอยากทำให้ไลฟ์สร้างผลลัพธ์ได้อย่างสม่ำเสมอมันต้องทำยังไง',
-                'ฉันอยากรู้ว่าพวกตัวเลขหลังจบไลฟ์ มันบอกไหมว่าทำไมไลฟ์รอบนี้มันขายไม่ดี/ไม่ได้เลย',
-                'ฉันอยากเติบโตจาก Host ในวันนี้ก่อน แล้วค่อยพัฒนาไปเป็นคนวางแผนหรือบริหารระบบ Live Commerce',
-                'แล้วมันต้องทำยังไง ?  ใช้วิธีไหนที่จะทำให้คนดูเค้าไว้วาางใจมากพอที่มาะซื้อของในไลฟ์กับฉัน'
-              ].map((q, i) => (
-                <div className="c365-s6-question" key={i} data-aos="fade-up" data-aos-delay={String(55 * i)}>
-                  <span className="c365-s6-question-number">{String(i + 1).padStart(2, '0')}</span>
-                  <p>{q}</p>
-                </div>
+                { src: '/images/pro-course-online.png', alt: 'หลักสูตรออนไลน์ Creatr365' },
+                { src: '/images/pro-workshop-liveclass.png', alt: 'เวิร์กช็อปและคลาสเรียนสด Creatr365' },
+                { src: '/images/pro-AI-tech.png', alt: 'เทคโนโลยีและ AI สำหรับงาน Live Commerce' },
+                { src: '/images/pro-community.png', alt: 'ชุมชนและเครือข่าย Creatr365' },
+              ].map((image, index) => (
+                <figure
+                  key={image.src}
+                  className={`c365-s6-image c365-s6-image-${index + 1}`}
+                  data-aos="fade-up"
+                  data-aos-delay={String(index * 90 + 70)}
+                >
+                  <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+                </figure>
               ))}
             </div>
 
-            <p className="c365-s6-closing" data-aos="fade-up">
-              นี่คือจุดที่การลงทุนกับความรู้และเข้ามาเป็นLive Host กับครอบครัว-Creatr365
-            </p>
-          </div>
+            <div className="c365-s6-copy">
+              <header className="c365-s6-intro" data-aos="fade-up">
+                <p className="c365-s6-kicker"><span>06</span> / CREATR365 COMMUNITY</p>
+                <h2 className="c365-s6-main-title" id="c365-s6-title">มาเรียนรู้ไปด้วยกัน</h2>
+                <p className="c365-s6-family-subtitle">Welcome to Creatr365's Family</p>
+              </header>
 
-          <div className="c365-s6-marquee" aria-label="Free learning resources">
-            <div className="c365-s6-marquee-track">
-              {Array(4).fill(['Free Template', 'Free Ebook', 'Free Guide', 'Free Form', 'Free Checklist']).flat().map((item, i) => (
-                <span key={`${item}-${i}`}><i />{item}</span>
-              ))}
+              <div className="c365-s6-intentions">
+                <h3 className="c365-s6-question-heading" data-aos="fade-up">ถ้าคุณ..</h3>
+                <div className="c365-s6-intention-lines" aria-label="เป้าหมายที่คุณอาจกำลังมองหา">
+                  {[
+                    'อยากทำอาชีพ Live Host',
+                    'อยากรับงานจากแบรนด์',
+                    'อยากสร้างรายได้จากการไลฟ์อย่างจริงจัง',
+                    'อยากไลฟ์ให้มีผลลัพธ์ได้สม่ำเสมอ',
+                    'อยากรู้วิเคราะห์ได้ว่าทำไมไลฟ์ครั้งนี้ถึงขายได้/ไม่ได้',
+                    'อยากเติบโตจาก Host ไปสู่ระดับการจัดการ การวางแผนและบริหาร E-commerce',
+                  ].map((line, index) => (
+                    <p
+                      className="c365-s6-intention-line"
+                      key={line}
+                      data-aos="fade-up"
+                      data-aos-delay={String(index * 75 + 70)}
+                    >
+                      {line}
+                    </p>
+                  ))}
+                </div>
+
+                <Link
+                  to="/register"
+                  className="c365-s6-register"
+                  data-aos="fade-up"
+                  data-aos-delay="520"
+                >
+                  ลงทะเบียน <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
 
         <style>{`
           .c365-s6-section { background:#080808; color:#fff; isolation:isolate; }
-          .c365-s6-background { position:absolute; inset:-3% 0; z-index:-2; opacity:.15; pointer-events:none; }
-          .c365-s6-background img { filter:grayscale(1) contrast(1.08); }
-          .c365-s6-overlay { position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(110deg,rgba(5,5,5,.96),rgba(5,5,5,.9) 52%,rgba(5,5,5,.96)); }
-          .c365-s6-shell { position:relative; z-index:1; width:min(1320px,100%); margin:0 auto; padding:clamp(54px,6vw,76px) clamp(20px,4vw,52px) 30px; box-sizing:border-box; }
-          .c365-s6-intro { max-width:1060px; margin:0 auto; }
-          .c365-s6-kicker { margin:0; color:rgba(255,255,255,.48); font-size:9px; font-weight:900; letter-spacing:.3em; text-transform:uppercase; }
+          .c365-s6-background { position:absolute; inset:-4% 0; z-index:-2; opacity:.12; pointer-events:none; }
+          .c365-s6-background img { filter:grayscale(1) contrast(1.06); }
+          .c365-s6-overlay { position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(105deg,rgba(5,5,5,.94),rgba(5,5,5,.91) 48%,rgba(5,5,5,.96)); }
+          .c365-s6-shell { position:relative; z-index:1; width:min(1360px,100%); min-height:100svh; margin:0 auto; padding:clamp(56px,7vw,92px) clamp(22px,5vw,68px); box-sizing:border-box; display:flex; align-items:center; }
+          .c365-s6-layout { width:100%; display:grid; grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr); align-items:center; gap:clamp(34px,5.5vw,82px); }
+          .c365-s6-gallery { width:100%; max-width:540px; justify-self:center; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(10px,1.5vw,20px); align-items:center; }
+          .c365-s6-image { position:relative; min-width:0; aspect-ratio:1 / 1; margin:0; overflow:hidden; background:transparent; }
+          .c365-s6-image img { display:block; width:100%; height:100%; object-fit:contain; transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .7s ease; filter:saturate(.9); }
+          .c365-s6-image:hover img { transform:scale(1.035); filter:saturate(1.04); }
+          .c365-s6-image-1 { margin-top:13px; }
+          .c365-s6-image-2 { margin-bottom:10px; }
+          .c365-s6-image-3 { margin-top:5px; }
+          .c365-s6-image-4 { margin-bottom:16px; }
+          .c365-s6-copy { width:100%; max-width:720px; justify-self:start; }
+          .c365-s6-intro { margin:0; }
+          .c365-s6-kicker { margin:0; color:rgba(255,255,255,.48); font-size:9px; font-weight:800; letter-spacing:.25em; text-transform:uppercase; }
           .c365-s6-kicker span { color:#CC0033; }
-          .c365-s6-main-title { margin:14px 0 0; max-width:1000px; color:#fff; font-size:clamp(22px,2.3vw,32px); line-height:1.38; font-weight:850; letter-spacing:-.025em; }
-          .c365-s6-intro-copy { max-width:1000px; margin:12px 0 0; color:rgba(255,255,255,.7); font-size:clamp(13px,1.12vw,15px); line-height:1.8; }
-          .c365-family-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(10px,1.25vw,16px); margin:clamp(24px,3vw,38px) 0 clamp(34px,4vw,52px); perspective:1200px; }
-          .c365-family-card { position:relative; min-width:0; aspect-ratio:1.42 / 1; padding:9px; border:1px solid rgba(255,255,255,.2); border-radius:9px; overflow:hidden; background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025)); box-shadow:0 12px 30px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08); transform-style:preserve-3d; transition:transform .55s cubic-bezier(.16,1,.3,1),border-color .4s ease,box-shadow .4s ease; }
-          .c365-family-card:hover { z-index:3; transform:perspective(1000px) rotateX(2deg) rotateY(-3deg) translate3d(0,-6px,10px); border-color:rgba(204,0,51,.75); box-shadow:0 20px 40px rgba(0,0,0,.42),0 0 0 1px rgba(204,0,51,.1); }
-          .c365-family-card-index { position:absolute; z-index:2; top:12px; left:14px; color:rgba(255,255,255,.5); font-size:8px; font-weight:900; letter-spacing:.18em; transform:translateZ(18px); }
-          .c365-family-card-inner { position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:5px; background:rgba(0,0,0,.12); transform:translateZ(12px); }
-          .c365-family-card-inner img { display:block; width:100%; height:100%; object-fit:contain; object-position:center; }
-          .c365-family-card-edge { position:absolute; left:9px; right:9px; bottom:7px; height:2px; background:linear-gradient(90deg,transparent,#CC0033 50%,transparent); opacity:.7; }
-          [data-scene="6"].is-visible .c365-family-card { animation:c365FamilyCardIn .75s cubic-bezier(.16,1,.3,1) both; animation-delay:calc(var(--card-index,0) * 100ms); }
-          .c365-s6-intentions { border-top:1px solid rgba(255,255,255,.16); padding-top:clamp(22px,2.6vw,32px); }
-          .c365-s6-question-heading { margin-bottom:12px; }
-          .c365-s6-question-heading h3 { margin:8px 0 0; color:#fff; font-size:clamp(19px,2vw,26px); line-height:1.3; font-weight:800; letter-spacing:-.02em; }
-          .c365-s6-question-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(22px,3.6vw,48px); }
-          .c365-s6-question { display:grid; grid-template-columns:24px minmax(0,1fr); gap:10px; align-items:start; padding:13px 0; border-bottom:1px solid rgba(255,255,255,.1); }
-          .c365-s6-question-number { padding-top:3px; color:#CC0033; font-size:9px; font-weight:900; letter-spacing:.12em; }
-          .c365-s6-question p { margin:0; color:rgba(255,255,255,.82); font-size:clamp(13px,1.08vw,15px); line-height:1.7; }
-          .c365-s6-closing { margin:clamp(22px,2.8vw,34px) 0 0; padding:15px 0 15px 16px; border-left:2px solid #CC0033; color:#fff; font-size:clamp(15px,1.45vw,19px); line-height:1.55; font-weight:800; }
-          .c365-s6-marquee { overflow:hidden; margin:24px calc(clamp(20px,4vw,52px) * -1) 0; padding:11px 0; border-top:1px solid rgba(255,255,255,.08); border-bottom:1px solid rgba(255,255,255,.08); background:rgba(0,0,0,.34); }
-          .c365-s6-marquee-track { display:flex; width:max-content; gap:42px; white-space:nowrap; animation:marqueeRun 30s linear infinite; }
-          .c365-s6-marquee-track span { display:inline-flex; align-items:center; gap:9px; color:rgba(255,255,255,.66); font-size:10px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
-          .c365-s6-marquee-track i { display:block; width:4px; height:4px; border-radius:50%; background:#CC0033; }
-          @keyframes c365FamilyCardIn { from { opacity:0; transform:perspective(1000px) rotateY(-8deg) translate3d(0,14px,-12px); filter:blur(3px); } to { opacity:1; transform:perspective(1000px) rotateY(0) translate3d(0,0,0); filter:blur(0); } }
-          @media (max-width:900px) { .c365-family-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .c365-family-card { aspect-ratio:1.5 / 1; } }
-          @media (max-width:640px) { .c365-s6-shell { padding:48px 18px 24px; } .c365-s6-main-title { font-size:clamp(20px,5.5vw,26px); } .c365-s6-intro-copy { font-size:13px; } .c365-s6-question-grid { grid-template-columns:minmax(0,1fr); } .c365-family-row { gap:9px; margin:22px 0 28px; } .c365-family-card { padding:6px; border-radius:7px; aspect-ratio:1.28 / 1; } .c365-family-card-index { top:8px; left:10px; } .c365-s6-closing { font-size:15px; } }
-          @media (prefers-reduced-motion:reduce) { [data-scene="6"].is-visible .c365-family-card,.c365-s6-marquee-track { animation:none !important; } .c365-family-card { transition:none !important; } }
+          .c365-s6-main-title { margin:13px 0 0; color:#fff; font-size:clamp(30px,3.25vw,48px); line-height:1.22; font-weight:800; letter-spacing:-.04em; }
+          .c365-s6-family-subtitle { margin:8px 0 0; color:rgba(255,255,255,.58); font-size:clamp(13px,1.2vw,16px); line-height:1.6; letter-spacing:.045em; }
+          .c365-s6-intentions { margin-top:clamp(27px,3.2vw,42px); }
+          .c365-s6-question-heading { margin:0 0 13px; color:#CC0033; font-size:clamp(18px,1.55vw,22px); font-weight:750; line-height:1.35; }
+          .c365-s6-intention-lines { display:flex; flex-direction:column; align-items:flex-start; gap:clamp(9px,1.15vw,14px); }
+          .c365-s6-intention-line { max-width:700px; margin:0; color:rgba(255,255,255,.84); font-size:clamp(14px,1.22vw,17px); line-height:1.65; font-weight:400; letter-spacing:.005em; }
+          .c365-s6-register { display:inline-flex; align-items:center; justify-content:center; gap:12px; margin-top:clamp(26px,3vw,38px); padding:13px 21px; background:#CC0033; color:#fff; text-decoration:none; font-size:12px; font-weight:800; letter-spacing:.06em; border-radius:2px; transition:background .25s ease,transform .25s ease,box-shadow .25s ease; }
+          .c365-s6-register:hover { background:#e0003d; transform:translateY(-2px); box-shadow:0 10px 26px rgba(204,0,51,.2); }
+          .c365-s6-register:focus-visible { outline:2px solid #fff; outline-offset:4px; }
+          @media (max-width:900px) {
+            .c365-s6-layout { grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); gap:28px; }
+            .c365-s6-gallery { gap:10px; }
+            .c365-s6-main-title { font-size:clamp(28px,3.5vw,38px); }
+            .c365-s6-intention-line { font-size:14px; }
+          }
+          @media (max-width:700px) {
+            .c365-s6-shell { min-height:auto; padding:62px 22px 58px; }
+            .c365-s6-layout { display:flex; flex-direction:column; align-items:stretch; gap:34px; }
+            .c365-s6-copy { order:1; max-width:none; }
+            .c365-s6-gallery { order:2; max-width:520px; gap:12px; }
+            .c365-s6-main-title { font-size:clamp(29px,7.8vw,38px); }
+            .c365-s6-intentions { margin-top:25px; }
+            .c365-s6-intention-lines { gap:10px; }
+            .c365-s6-intention-line { font-size:15px; line-height:1.65; }
+            .c365-s6-register { margin-top:27px; }
+          }
+          @media (prefers-reduced-motion:reduce) {
+            .c365-s6-image img,.c365-s6-register { transition:none !important; }
+          }
         `}</style>
       </section>
 
