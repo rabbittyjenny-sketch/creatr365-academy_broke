@@ -883,95 +883,66 @@ export default function Home() {
       <section className="c365-scene c365-s10-section" data-scene="10">
         <div className="c365-s10-ambient" aria-hidden="true" />
         <div className="c365-s10-shell">
-          <header className="c365-s10-header" data-aos="fade-up">
-            <p className="c365-s10-kicker"><span>10</span> / OUR PHILOSOPHY</p>
-            <h2 className="c365-s10-display">MORE THAN <span>GOING LIVE</span></h2>
-          </header>
-
-          <div className="c365-s10-opening-grid" data-aos="fade-up">
-            <div className="c365-s10-copy-block">
-              <p className="c365-s10-opening">จริงค่ะ ใคร ๆ ก็สามารถเปิดไลฟ์ขายของได้</p>
-              <p>และเราไม่ได้คิดว่า ทุกคนจำเป็นต้องเสียเงินเรียนเพื่อเริ่มต้นในอาชีพนี้</p>
-              <p className="c365-s10-emphasis">แต่ ระหว่าง การเปิดไลฟ์ขายของเป็น กับ การทำ Live Commerce ได้อย่างมีประสิทธิภาพนั้น  จริงๆแล้วมัน“ เป็นคนละเรื่องกัน”เลย</p>
-              <p>คนทำงานด้านนี้ไม่ได้มีหน้าที่แค่ไลฟ์ แค่พูดขายสินค้าให้จบๆไป   เริ่มจาก...แค่รู้หน้าที่ของการเป็น โฮสต์ไลฟ์ขายของที่มีคุณภาพ การเข้าใจทั้งคนดูและเข้าใจข้อมูลหลังจบไลฟ์  สำคัญคือเรื่องของจรรยาบรรณ สิทธิ กฎหมายไปจนถึงกฎของแพลตฟอร์มต่างๆ เหล่านี้เป็นแค่ส่วนเล็กๆเท่านั้นเอง</p>
-            </div>
-          </div>
-
-          <div className="c365-s10-founder-grid">
-            <div className="c365-s10-founder" data-aos="fade-up">
-              <p className="c365-s10-section-label">WHY I STARTED</p>
-              <p className="c365-s10-founder-lead">ตอนที่ตัดสินใจจะทำ..ไม่รู้หรอกค่ะว่าจะขายคอร์สได้มากน้อยแค่ไหน</p>
-              <p>คิดแค่ว่า คนที่เข้ามา..เค้าจะต้องได้อะไรที่เอากลับไปใช้ได้จริงๆ และมันเป็นประโยชน์กับเค้า</p>
-              <p>ส่วนตัวมีความเชื่อว่า การมีความรู้ในพื้นฐานของเรื่องนั้นๆก่อน  มันคล้ายกับการที่ลงเสาเข็มสร้างบ้าน โดยเฉพาะในเรื่องกฎหมายและความรับผิดชอบ ควรเป็นสิ่งที่ให้ทุกคนเข้าถึงได้</p>
-            </div>
+          <div className="c365-s10-editorial">
             <div className="c365-s10-photo-stage" data-aos="fade-left" data-aos-delay="120">
               <div className="c365-s10-photo-frame" aria-hidden="true" />
               <img
-                src="https://ik.imagekit.io/creatr365/Elegant%20Garden%20Lounge%20Portrait.png"
-                alt="Creatr365 portrait"
+                src="/Warm-Professional.png"
+                alt="ผู้สอน Creatr365"
                 loading="lazy"
                 decoding="async"
               />
             </div>
-          </div>
 
-          <div className="c365-s10-content-row" data-aos="fade-up">
-            <div className="c365-s10-content-label">
-              <p className="c365-s10-section-label">KNOWLEDGE SHOULD BE ACCESSIBLE</p>
-            </div>
-            <div className="c365-s10-content-copy">
-              <p>Creatr365 มีเนื้อหาให้เรียนรู้โดยได้ไม่จำเป็นต้องซื้อคอร์ส ก็สามารถเข้าถึงความรู้เรื่องกฎหมาย จรรยาบรรณ ความรับผิดชอบได้และอื่นๆได้  ส่วนคนที่อยากทำอาชีพนี้ ก็ต้องรู้ว่าความรับผิดชอบ หรือ การพูดขายของในไลฟ์ที่นั้น มีผลต่อผู้บริโภคขนาดไหน</p>
-              <p>เพราะเจนอยากให้คนที่เข้ามาตรงนี้  “มีโอกาส” แม้เขาอาจยังไม่พร้อมในหลักสูตรที่มีค่าใช้จ่าย</p>
-              <p className="c365-s10-highlight">ทุกคนมีสิทธิ์เริ่มต้นได้ โดยไม่จำเป็นต้องมีต้นทุนชีวิตเท่ากัน แต่ทุกคนควรมีโอกาสพัฒนาตัวเองให้ดีกว่าเมื่อวาน</p>
-              <p>และวันหนึ่งเมื่อเขาสะดวก หรือ มีรายได้  พร้อมที่จะลงทุนในความรู้เพิ่มเติม เขาสามารถกลับมาเรียนต่อได้โดยไม่รู้สึกว่า ที่ผ่านมาไม่มีคุณค่า</p>
-            </div>
+            <article className="c365-s10-copy-block" data-aos="fade-up">
+              <p className="c365-s10-opening">
+                เป็นเรื่องจริงค่ะ ที่ทุกวันนี้ใคร ๆ ก็สามารถเปิดไลฟ์ขายของได้
+              </p>
+              <p>
+                สำหรับ CREATR365 การเปิดไลฟ์ได้เป็น กับการเป็น Live Commerce ที่มีคุณภาพและมีประสิทธิภาพนั้น เป็นคนละเรื่องกัน
+              </p>
+              <p>
+                เจนไม่อยากให้ CREATR365 เป็นแค่พื้นที่ที่ช่วยให้คนไลฟ์ขายของได้เท่านั้น
+              </p>
+              <p>
+                คนทำงานด้านนี้ไม่ได้มีหน้าที่เพียงพูดขายสินค้า แต่ต้องเข้าใจผู้บริโภค สื่อสารข้อมูลอย่างถูกต้อง มีจรรยาบรรณ รู้กฎของแพลตฟอร์ม ควบคุมสถานการณ์หน้ากล้อง อ่านผลลัพธ์ และทำงานร่วมกับแบรนด์ได้
+              </p>
+              <p>
+                เราไม่ได้บอกว่าทุกคนต้องเรียน และไม่ได้บอกว่าคนที่ไม่ได้เรียนจะขายของไม่เป็น แต่เจนอยากให้คนทำอาชีพนี้รู้ถึงความรับผิดชอบของตัวเอง และภาคภูมิใจในวิชาชีพที่เลือกเดิน
+              </p>
+              <p className="c365-s10-emphasis">
+                เพราะการทำให้ขายได้เป็นเรื่องหนึ่ง แต่การทำให้ดี ถูกต้อง และเติบโตได้อย่างยั่งยืน เป็นอีกเรื่องหนึ่งค่ะ และไม่จำเป็นต้องซื้อคอร์ส ทุกคนสามารถเข้ามาหาความรู้จากพื้นที่ตรงนี้กันได้ฟรี ๆ
+              </p>
+              <p>
+                ส่วนหลักสูตรที่มีค่าใช้จ่าย อยากให้มองว่า คุณไม่ได้จ่ายเงินเพื่อซื้อความสามารถสำเร็จรูป แต่คุณกำลังลงทุนเพื่อพัฒนาความสามารถของตัวเอง
+              </p>
+              <p>
+                ทุกคนมีสิทธิ์เริ่มต้นได้ โดยไม่จำเป็นต้องมีต้นทุนชีวิตเท่ากัน แต่ทุกคนควรมีพื้นที่และโอกาสในการพัฒนาตัวเองให้ดีกว่าเมื่อวาน
+              </p>
+              <p className="c365-s10-final-statement">
+                เพื่อร่วมกันสร้างมาตรฐานให้กับอุตสาหกรรมของคนที่ประกอบอาชีพ Live Commerce นี้ ให้มีคุณภาพ พร้อมก้าวเข้าสู่การเป็นโฮสต์มืออาชีพในระดับ Global — มาเรียนรู้ไปด้วยกันนะคะ
+              </p>
+            </article>
           </div>
-
-          <div className="c365-s10-content-row" data-aos="fade-up">
-            <div className="c365-s10-content-label">
-              <p className="c365-s10-section-label">INVEST IN PROFESSIONAL GROWTH</p>
-            </div>
-            <div className="c365-s10-content-copy">
-              <p>ส่วนหลักสูตรที่มีค่าใช้จ่าย คือการลงทุนเพื่อพัฒนาทักษะให้ลึกขึ้น มีโครงสร้างการเรียนรู้ การฝึกฝน และการประเมินผลที่เป็นระบบมากขึ้น</p>
-              <p>เราไม่ได้บอกว่าทุกคนต้องเรียน และไม่ได้บอกว่าคนที่ไม่ได้เรียนจะขายของเป็นไม่เป็น</p>
-              <p>เราเพียงเชื่อว่า หากต้องการทำสิ่งหนึ่งให้เป็นอาชีพ เราควรให้คุณค่ากับความรู้ ความรับผิดชอบ และการพัฒนาตัวเองในอาชีพนั้นด้วย</p>
-            </div>
-          </div>
-
-          <p className="c365-s10-final-statement" data-aos="fade-up">
-            เพราะการทำให้ขายได้เป็นเรื่องหนึ่ง แต่การทำให้ดี ถูกต้อง และเติบโตได้อย่างยั่งยืน เป็นอีกเรื่องหนึ่งค่ะ
-          </p>
         </div>
 
         <style>{`
           .c365-s10-section { position:relative; min-height:100vh; overflow:hidden; isolation:isolate; background:#080808; color:#fff; padding:clamp(56px,6.5vw,82px) clamp(20px,6vw,84px) clamp(64px,7vw,90px); box-sizing:border-box; }
-          .c365-s10-ambient { position:absolute; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at 80% 18%,rgba(204,0,51,.1),transparent 38%),linear-gradient(135deg,rgba(255,255,255,.015),transparent 52%); }
+          .c365-s10-ambient { position:absolute; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at 18% 18%,rgba(204,0,51,.1),transparent 38%),linear-gradient(135deg,rgba(255,255,255,.015),transparent 52%); }
           .c365-s10-shell { position:relative; width:min(1240px,100%); margin:0 auto; }
-          .c365-s10-kicker { margin:0; color:rgba(255,255,255,.46); font-size:9px; font-weight:900; letter-spacing:.3em; text-transform:uppercase; }
-          .c365-s10-kicker span { color:#CC0033; }
-          .c365-s10-display { margin:12px 0 0; color:#fff; font-size:clamp(27px,3.4vw,44px); line-height:1; font-weight:900; letter-spacing:-.04em; text-transform:uppercase; }
-          .c365-s10-display span { color:#CC0033; }
-          .c365-s10-opening-grid { display:block; max-width:1040px; margin-top:clamp(28px,3.8vw,48px); }
-          .c365-s10-founder-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(260px,.65fr); gap:clamp(28px,4.6vw,66px); align-items:center; margin-top:clamp(30px,4vw,48px); }
-          .c365-s10-copy-block { min-width:0; }
-          .c365-s10-copy-block p,.c365-s10-founder p,.c365-s10-content-copy p { margin:0 0 14px; color:rgba(255,255,255,.78); font-size:clamp(14px,1.08vw,16px); line-height:1.85; }
-          .c365-s10-copy-block p:last-child,.c365-s10-founder p:last-child,.c365-s10-content-copy p:last-child { margin-bottom:0; }
-          .c365-s10-copy-block .c365-s10-opening { color:#fff; font-size:clamp(18px,1.6vw,23px); font-weight:850; line-height:1.5; }
-          .c365-s10-copy-block .c365-s10-emphasis { color:#fff; font-weight:750; padding-left:15px; border-left:2px solid #CC0033; }
-          .c365-s10-photo-stage { position:relative; width:100%; max-width:400px; justify-self:end; padding:8px; box-sizing:border-box; }
+          .c365-s10-editorial { display:grid; grid-template-columns:minmax(260px,.72fr) minmax(0,1.28fr); gap:clamp(32px,5vw,76px); align-items:start; }
+          .c365-s10-photo-stage { position:sticky; top:clamp(40px,10vh,100px); width:100%; max-width:440px; justify-self:center; padding:10px; box-sizing:border-box; }
           .c365-s10-photo-frame { position:absolute; inset:0 0 0 10px; border:1px solid rgba(255,255,255,.22); transform:rotate(1.5deg); transition:transform .9s cubic-bezier(.16,1,.3,1); }
           [data-scene="10"].is-visible .c365-s10-photo-frame { transform:rotate(0); }
-          .c365-s10-photo-stage img { position:relative; display:block; width:100%; height:auto; max-height:600px; object-fit:contain; object-position:center; }
-          .c365-s10-founder { min-width:0; margin:0; padding:22px 26px 24px; border-left:2px solid #CC0033; background:rgba(255,255,255,.035); }
-          .c365-s10-section-label { margin:0 0 12px; color:#CC0033 !important; font-size:9px !important; font-weight:900; letter-spacing:.22em; line-height:1.5 !important; text-transform:uppercase; }
-          .c365-s10-founder .c365-s10-founder-lead { color:#fff; font-size:clamp(17px,1.5vw,21px); font-weight:800; line-height:1.55; }
-          .c365-s10-content-row { display:grid; grid-template-columns:minmax(180px,.55fr) minmax(0,1.45fr); gap:clamp(24px,5vw,70px); padding:clamp(25px,3.3vw,40px) 0; border-top:1px solid rgba(255,255,255,.13); }
-          .c365-s10-content-label { padding-top:3px; }
-          .c365-s10-content-copy { min-width:0; }
-          .c365-s10-content-copy .c365-s10-highlight { color:#fff; font-weight:800; padding-left:15px; border-left:2px solid #CC0033; }
-          .c365-s10-final-statement { margin:clamp(24px,3.5vw,42px) 0 0; padding:20px 0 0; border-top:2px solid #CC0033; color:#fff; font-size:clamp(16px,1.5vw,21px); line-height:1.65; font-weight:800; }
-          @media (max-width:900px) { .c365-s10-founder-grid { grid-template-columns:minmax(0,1fr); } .c365-s10-photo-stage { max-width:460px; justify-self:center; } .c365-s10-photo-stage img { max-height:540px; } }
-          @media (max-width:640px) { .c365-s10-section { padding:48px 18px 62px; } .c365-s10-display { font-size:clamp(25px,7vw,34px); } .c365-s10-content-row { grid-template-columns:minmax(0,1fr); gap:10px; } .c365-s10-founder { padding:18px 18px 20px; } }
+          .c365-s10-photo-stage img { position:relative; display:block; width:100%; height:auto; max-height:680px; object-fit:contain; object-position:center top; }
+          .c365-s10-copy-block { min-width:0; }
+          .c365-s10-copy-block p { margin:0 0 17px; color:rgba(255,255,255,.82); font-size:clamp(14px,1.08vw,16px); line-height:1.9; }
+          .c365-s10-copy-block p:last-child { margin-bottom:0; }
+          .c365-s10-copy-block .c365-s10-opening { color:#fff; font-size:clamp(19px,1.8vw,25px); font-weight:850; line-height:1.55; }
+          .c365-s10-copy-block .c365-s10-emphasis { color:#fff; font-weight:750; padding-left:16px; border-left:2px solid #CC0033; }
+          .c365-s10-final-statement { margin-top:24px !important; padding-top:20px; border-top:2px solid #CC0033; color:#fff !important; font-size:clamp(16px,1.35vw,20px) !important; line-height:1.75 !important; font-weight:800; }
+          @media (max-width:900px) { .c365-s10-editorial { grid-template-columns:minmax(0,1fr); } .c365-s10-photo-stage { position:relative; top:auto; max-width:420px; justify-self:center; } .c365-s10-photo-stage img { max-height:560px; } }
+          @media (max-width:640px) { .c365-s10-section { padding:48px 18px 62px; } .c365-s10-editorial { gap:28px; } .c365-s10-copy-block p { font-size:14px; line-height:1.85; margin-bottom:15px; } }
           @media (prefers-reduced-motion:reduce) { .c365-s10-photo-frame { transition:none !important; } }
         `}</style>
       </section>
