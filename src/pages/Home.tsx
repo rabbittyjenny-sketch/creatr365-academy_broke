@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { CourseNavbar } from '@/components/CourseNavbar';
@@ -10,6 +10,50 @@ import { SEOHead } from '@/components/SEOHead';
 /* ─── constants ─────────────────────────── */
 const RED  = '#CC0033';
 const LOGO = '/images/w-logo-side.png';
+
+/* Three-stage journey carousel. Keep the existing course route slugs intact. */
+const JOURNEY_STAGES = [
+  {
+    id: 'start',
+    image: '/live1.png',
+    imageAlt: 'ไลฟ์ให้เป็น — ผู้สอนเตรียมระบบและอุปกรณ์สำหรับการไลฟ์',
+    step: '01 / 03',
+    title: 'START',
+    description: 'รู้จักอาชีพ เตรียมระบบ เข้าใจพื้นฐานและความรับผิดชอบ',
+    courses: [
+      { name: 'THE MAGNET', subtitle: 'READY FOR LIVE', slug: 'magnet' },
+      { name: 'THE FOUNDATION', subtitle: 'LIVE EXPLORER', slug: 'foundation' },
+    ],
+  },
+  {
+    id: 'convert',
+    image: '/live2.png',
+    imageAlt: 'ไลฟ์ให้ขายได้ — โฮสต์สื่อสารและนำเสนอสินค้าให้ผู้บริโภค',
+    step: '02 / 03',
+    title: 'CONVERT',
+    description: 'เข้าใจคน สื่อสารเป็น สร้างความเชื่อใจและพาการตัดสินใจซื้อ',
+    courses: [
+      { name: 'SIGNAL', subtitle: 'THE CONVERSION HOST · ONLINE', slug: 'signal' },
+      { name: 'STAGE', subtitle: 'THE SIGNATURE LAB · ONSITE 1 DAY', slug: 'stage' },
+    ],
+  },
+  {
+    id: 'scale',
+    image: '/live3.png',
+    imageAlt: 'ไลฟ์ให้วัดผลและทำซ้ำได้ — ทีมงานวิเคราะห์ข้อมูลและวางระบบ',
+    step: '03 / 03',
+    title: 'SCALE',
+    description: 'ใช้ข้อมูล วางระบบ บริหารต้นทุนและสร้างประสิทธิภาพในระยะยาว',
+    courses: [
+      { name: 'THE BRAND ARCHITECT', subtitle: 'ONSITE 2 DAYS', slug: 'brand-host-architect', availability: 'COMING SOON' },
+    ],
+    journeyLinks: [
+      { name: 'THE FOUNDATION', subtitle: 'LIVE EXPLORER', slug: 'foundation' },
+      { name: 'SIGNAL', subtitle: 'THE CONVERSION HOST · ONLINE', slug: 'signal' },
+      { name: 'STAGE', subtitle: 'THE SIGNATURE LAB · ONSITE 1 DAY', slug: 'stage' },
+    ],
+  },
+] as const;
 
 /* ════════════════════════════════════════════
    PARALLAX HOOK
@@ -150,25 +194,198 @@ const MOTION_CSS = `
   .c365-motion-pulse { animation: c365Pulse 4.5s ease-in-out infinite; will-change: opacity, scale; }
   .c365-motion-card { animation: c365Card 9s ease-in-out infinite alternate; will-change: translate; }
 
-  /* Restrained title plates for the three-stage Live Commerce journey. */
-  .c365-journey-heading {
-    position:absolute; z-index:4; top:clamp(30px,4.5vh,54px); left:clamp(28px,5vw,72px);
-    width:min(460px,calc(100% - 56px)); box-sizing:border-box; padding:13px 18px 14px 17px;
-    background:rgba(6,6,6,.88); border-left:3px solid #CC0033; border-top:1px solid rgba(255,255,255,.1);
-    border-bottom:1px solid rgba(255,255,255,.08); backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px);
+  /* Three-artwork Live Commerce journey carousel. The selected image is the only
+     full-size, crisp card; the other two remain visible as quieter side cards. */
+  .c365-journey-carousel-section {
+    position:relative; min-height:100svh; display:flex; align-items:center;
+    box-sizing:border-box; overflow:hidden; isolation:isolate;
+    padding:clamp(38px,5.2vw,72px) clamp(18px,5.5vw,78px);
+    color:#f7f5f4; background:#080808;
   }
-  .c365-journey-kicker { margin:0; color:rgba(255,255,255,.48); font-size:8px; font-weight:900; letter-spacing:.26em; text-transform:uppercase; }
-  .c365-journey-kicker span { margin-left:9px; color:#CC0033; }
-  .c365-journey-title { margin:8px 0 0; color:#fff; font-size:clamp(23px,2.5vw,34px); line-height:1.04; font-weight:900; letter-spacing:-.035em; text-transform:uppercase; }
+  .c365-journey-carousel-ambient {
+    position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:radial-gradient(ellipse at 29% 52%,rgba(204,0,51,.17),transparent 43%),
+      radial-gradient(ellipse at 92% 8%,rgba(255,255,255,.055),transparent 34%),
+      linear-gradient(115deg,rgba(255,255,255,.018),transparent 56%);
+  }
+  .c365-journey-carousel-shell { width:min(1440px,100%); margin:0 auto; }
+  .c365-journey-topline {
+    display:flex; align-items:center; justify-content:space-between; gap:18px;
+    margin:0 0 clamp(26px,4.2vw,54px);
+  }
+  .c365-journey-brand {
+    display:flex; align-items:center; gap:13px; color:#fff;
+    font-size:clamp(18px,2vw,27px); font-weight:500; letter-spacing:.16em;
+  }
+  .c365-journey-brand-mark {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:27px; height:27px; border:2px solid #CC0033; border-radius:50%;
+    color:#CC0033; font-size:12px; font-weight:900; letter-spacing:0;
+  }
+  .c365-journey-topline-note {
+    margin:0; color:rgba(255,255,255,.4); font-size:9px;
+    font-weight:800; letter-spacing:.22em; text-align:right;
+  }
+  .c365-journey-layout {
+    display:grid; grid-template-columns:minmax(0,1.42fr) minmax(285px,.78fr);
+    align-items:center; gap:clamp(24px,4.8vw,70px);
+  }
+  .c365-journey-visual { min-width:0; }
+  .c365-journey-gallery {
+    position:relative; width:100%; aspect-ratio:2.08 / 1; min-height:270px;
+    overflow:hidden; perspective:1300px; isolation:isolate;
+  }
+  .c365-journey-artwork {
+    position:absolute; top:50%; left:50%; display:block; width:76%; max-width:790px;
+    aspect-ratio:16 / 9; padding:0; overflow:hidden; box-sizing:border-box;
+    border:1px solid rgba(255,255,255,.16); border-radius:clamp(13px,2vw,24px);
+    background:#151515; box-shadow:0 22px 65px rgba(0,0,0,.42);
+    cursor:pointer; transform-origin:center center;
+    transition:transform 1050ms cubic-bezier(.2,.78,.2,1), opacity 850ms ease,
+      filter 850ms ease, box-shadow 850ms ease, border-color 850ms ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .c365-journey-artwork img {
+    display:block; width:100%; height:100%; object-fit:cover; object-position:center;
+    user-select:none; -webkit-user-drag:none;
+  }
+  .c365-journey-artwork.is-active {
+    z-index:3; opacity:1; filter:none;
+    transform:translate(-50%,-50%) scale(1) rotateY(0deg);
+    border-color:rgba(255,255,255,.62);
+    box-shadow:0 27px 78px rgba(0,0,0,.56),0 0 38px rgba(204,0,51,.13);
+    cursor:default;
+  }
+  .c365-journey-artwork.is-prev {
+    z-index:1; opacity:.66; filter:blur(1.2px) brightness(.63) saturate(.78);
+    transform:translate(calc(-50% - 73%),-50%) scale(.77) rotateY(17deg);
+    border-color:rgba(255,255,255,.22);
+  }
+  .c365-journey-artwork.is-next {
+    z-index:1; opacity:.66; filter:blur(1.2px) brightness(.63) saturate(.78);
+    transform:translate(calc(-50% + 73%),-50%) scale(.77) rotateY(-17deg);
+    border-color:rgba(255,255,255,.22);
+  }
+  .c365-journey-artwork.is-prev:hover,.c365-journey-artwork.is-next:hover {
+    opacity:.84; filter:blur(.45px) brightness(.82) saturate(.9);
+  }
+  .c365-journey-artwork:focus-visible,.c365-journey-control:focus-visible,
+  .c365-journey-dot:focus-visible,.c365-journey-course:focus-visible,
+  .c365-journey-index-link:focus-visible {
+    outline:2px solid #E94B6A; outline-offset:4px;
+  }
+  .c365-journey-controls {
+    display:flex; align-items:center; justify-content:center; gap:18px;
+    margin-top:clamp(16px,2vw,24px);
+  }
+  .c365-journey-control {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:36px; height:36px; border:1px solid rgba(255,255,255,.2);
+    border-radius:50%; color:rgba(255,255,255,.78); background:rgba(255,255,255,.035);
+    cursor:pointer; transition:background .2s ease,border-color .2s ease,color .2s ease;
+  }
+  .c365-journey-control:hover { color:#fff; border-color:#CC0033; background:rgba(204,0,51,.14); }
+  .c365-journey-dots { display:flex; align-items:center; gap:9px; }
+  .c365-journey-dot {
+    width:7px; height:7px; padding:0; border:0; border-radius:50%;
+    background:rgba(255,255,255,.28); cursor:pointer;
+    transition:width .35s ease,background .35s ease,border-radius .35s ease;
+  }
+  .c365-journey-dot[aria-pressed="true"] { width:25px; border-radius:8px; background:#CC0033; }
+  .c365-journey-count {
+    min-width:44px; color:rgba(255,255,255,.48); font-size:10px;
+    font-weight:800; letter-spacing:.16em; font-variant-numeric:tabular-nums;
+  }
+  .c365-journey-details { min-width:0; }
+  .c365-journey-copy { animation:c365JourneyCopyIn 650ms cubic-bezier(.2,.75,.2,1) both; }
+  .c365-journey-kicker {
+    margin:0; color:rgba(255,255,255,.5); font-size:9px;
+    font-weight:900; letter-spacing:.25em; text-transform:uppercase;
+  }
+  .c365-journey-kicker span { margin-left:8px; color:#CC0033; }
+  .c365-journey-title {
+    margin:12px 0 0; color:#fff; font-size:clamp(28px,3.1vw,43px);
+    line-height:1.02; font-weight:900; letter-spacing:-.045em; text-transform:uppercase;
+  }
   .c365-journey-title span { color:#CC0033; }
-  .c365-journey-description { margin:7px 0 0; color:rgba(255,255,255,.72); font-size:clamp(12px,1vw,14px); line-height:1.55; font-weight:600; }
-  .c365-journey-rule { display:block; width:54px; height:2px; margin-top:10px; background:#CC0033; transform:scaleX(0); transform-origin:left center; transition:transform .7s cubic-bezier(.16,1,.3,1) .2s; }
-  [data-scene="7"].is-visible .c365-journey-rule,[data-scene="8"].is-visible .c365-journey-rule,[data-scene="9"].is-visible .c365-journey-rule { transform:scaleX(1); }
-  [data-scene="7"].is-visible .c365-journey-heading,[data-scene="8"].is-visible .c365-journey-heading,[data-scene="9"].is-visible .c365-journey-heading { animation:c365JourneyPanelIn .7s cubic-bezier(.16,1,.3,1) both; }
-  @keyframes c365JourneyPanelIn { from { opacity:0; transform:translate3d(0,12px,0); } to { opacity:1; transform:translate3d(0,0,0); } }
-  @media (max-width:820px) { .c365-journey-heading { top:clamp(24px,4vh,42px); left:24px; width:min(420px,calc(100% - 48px)); } }
-  @media (max-width:480px) { .c365-journey-heading { top:20px; left:16px; width:calc(100% - 32px); padding:11px 13px; } .c365-journey-kicker { font-size:7px; letter-spacing:.18em; } .c365-journey-title { font-size:23px; } .c365-journey-description { font-size:12px; } }
-  @media (prefers-reduced-motion:reduce) { .c365-journey-rule { transform:scaleX(1) !important; transition:none !important; } [data-scene="7"].is-visible .c365-journey-heading,[data-scene="8"].is-visible .c365-journey-heading,[data-scene="9"].is-visible .c365-journey-heading { animation:none !important; } }
+  .c365-journey-description {
+    max-width:430px; margin:13px 0 0; color:rgba(255,255,255,.78);
+    font-size:clamp(14px,1.2vw,17px); line-height:1.85; font-weight:500;
+  }
+  .c365-journey-course-list {
+    display:grid; gap:13px; margin-top:clamp(24px,3vw,38px);
+  }
+  .c365-journey-course {
+    display:grid; grid-template-columns:3px minmax(0,1fr); gap:13px;
+    align-items:stretch; padding:4px 0 5px; color:#fff; text-decoration:none;
+    transition:transform .25s ease;
+  }
+  .c365-journey-course:hover { transform:translateX(4px); }
+  .c365-journey-course-rule { display:block; width:2px; background:#CC0033; }
+  .c365-journey-course-name {
+    margin:0; color:#fff; font-size:clamp(15px,1.35vw,19px);
+    line-height:1.25; font-weight:850; letter-spacing:.035em;
+  }
+  .c365-journey-course-subtitle {
+    margin:4px 0 0; color:rgba(255,255,255,.6); font-size:10px;
+    line-height:1.5; font-weight:600; letter-spacing:.1em;
+  }
+  .c365-journey-course-cta {
+    display:inline-flex; align-items:center; gap:6px; margin-top:7px;
+    color:rgba(255,255,255,.7); font-size:11px; text-decoration:underline;
+    text-decoration-color:rgba(255,255,255,.3); text-underline-offset:4px;
+  }
+  .c365-journey-index {
+    display:flex; flex-wrap:wrap; gap:13px 20px;
+    margin-top:clamp(21px,2.7vw,34px); padding-top:17px;
+    border-top:1px solid rgba(255,255,255,.13);
+  }
+  .c365-journey-index-link { display:grid; gap:3px; color:rgba(255,255,255,.8); text-decoration:none; }
+  .c365-journey-index-link strong { font-size:9px; letter-spacing:.14em; }
+  .c365-journey-index-link span { color:rgba(255,255,255,.42); font-size:8px; letter-spacing:.08em; }
+  .c365-journey-index-link:hover strong { color:#fff; }
+  @keyframes c365JourneyCopyIn {
+    from { opacity:0; transform:translate3d(0,12px,0); }
+    to { opacity:1; transform:translate3d(0,0,0); }
+  }
+  @media (max-width:1050px) {
+    .c365-journey-layout { grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr); gap:28px; }
+    .c365-journey-gallery { aspect-ratio:1.8 / 1; }
+    .c365-journey-artwork { width:82%; }
+  }
+  @media (max-width:820px) {
+    .c365-journey-carousel-section { min-height:auto; padding-top:46px; padding-bottom:52px; }
+    .c365-journey-topline { margin-bottom:28px; }
+    .c365-journey-layout { grid-template-columns:minmax(0,1fr); gap:clamp(25px,5vw,38px); }
+    .c365-journey-gallery { width:min(100%,850px); margin:0 auto; aspect-ratio:2 / 1; min-height:225px; }
+    .c365-journey-artwork { width:78%; }
+    .c365-journey-details { width:min(100%,760px); margin:0 auto; }
+    .c365-journey-description { max-width:620px; }
+    .c365-journey-course-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .c365-journey-index { justify-content:flex-start; }
+  }
+  @media (max-width:520px) {
+    .c365-journey-carousel-section { padding:34px 16px 42px; }
+    .c365-journey-topline { align-items:flex-start; margin-bottom:21px; }
+    .c365-journey-brand { gap:9px; font-size:16px; letter-spacing:.12em; }
+    .c365-journey-brand-mark { width:23px; height:23px; font-size:10px; }
+    .c365-journey-topline-note { max-width:120px; font-size:7px; line-height:1.6; }
+    .c365-journey-gallery { aspect-ratio:1.65 / 1; min-height:195px; }
+    .c365-journey-artwork { width:83%; border-radius:12px; }
+    .c365-journey-artwork.is-prev { transform:translate(calc(-50% - 74%),-50%) scale(.76) rotateY(17deg); }
+    .c365-journey-artwork.is-next { transform:translate(calc(-50% + 74%),-50%) scale(.76) rotateY(-17deg); }
+    .c365-journey-controls { gap:13px; margin-top:13px; }
+    .c365-journey-control { width:32px; height:32px; }
+    .c365-journey-title { margin-top:9px; font-size:29px; }
+    .c365-journey-description { margin-top:10px; font-size:14px; line-height:1.7; }
+    .c365-journey-course-list { grid-template-columns:minmax(0,1fr); gap:11px; margin-top:20px; }
+    .c365-journey-course-name { font-size:16px; }
+    .c365-journey-index { gap:12px 18px; margin-top:20px; padding-top:14px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .c365-journey-artwork,.c365-journey-control,.c365-journey-dot,.c365-journey-course,
+    .c365-journey-copy { transition:none !important; animation:none !important; }
+  }
 
   /* Motion vocabulary: different cadence per scene, not one formula for all 13. */
   [data-scene="1"] { --scene-content-delay: 360ms; }
@@ -176,8 +393,6 @@ const MOTION_CSS = `
   [data-scene="4"] { --scene-content-delay: 420ms; }
   [data-scene="5"] { --scene-content-delay: 880ms; }
   [data-scene="6"] { --scene-content-delay: 420ms; }
-  [data-scene="7"], [data-scene="8"] { --scene-content-delay: 420ms; }
-  [data-scene="9"] { --scene-content-delay: 520ms; }
   [data-scene="10"] { --scene-content-delay: 0ms; }
   [data-scene="11"] { --scene-content-delay: 520ms; }
 
@@ -187,9 +402,6 @@ const MOTION_CSS = `
   [data-scene="4"] .c365-scene-bg-reveal { transition-duration: 1.45s, 1.65s; }
   [data-scene="5"] .c365-scene-bg-reveal { transition-delay: 200ms; transition-duration: 1.3s, 1.55s; }
   [data-scene="6"] .c365-scene-bg-reveal { transition-duration: 1.15s, 1.35s; }
-  [data-scene="7"] .c365-scene-bg-reveal,
-  [data-scene="8"] .c365-scene-bg-reveal,
-  [data-scene="9"] .c365-scene-bg-reveal { transition-duration: 1.2s, 1.45s; }
   [data-scene="10"] .c365-scene-bg-reveal { transition-duration: 2.1s, 2.2s; }
 
   @keyframes c365BgFloat { from { transform: scale(1); } to { transform: scale(1.025) translate3d(-0.35%, -0.25%, 0); } }
@@ -229,9 +441,38 @@ export default function Home() {
 
   // เพิ่ม parallax ให้ BG ที่เคยนิ่งสนิท (ยกเว้น §2 และ §10 ตามสเปก — ปล่อยให้นิ่งเพื่อให้อ่านง่าย)
   const familyBgRef  = useParallax(0.08);   // §6  Team-work1.jpg
-  const sec7BgRef     = useParallax(0.08);  // §7  i-can-live2.png
-  const sec8BgRef     = useParallax(0.08);  // §8  i-can-sale2.png
-  const sec9BgRef     = useParallax(0.08);  // §9  i-can-reply1.png
+
+  const journeyCarouselRef = useRef<HTMLElement>(null);
+  const [activeJourneyIndex, setActiveJourneyIndex] = useState(0);
+  const [isJourneyPaused, setIsJourneyPaused] = useState(false);
+  const [isJourneyInView, setIsJourneyInView] = useState(false);
+  const activeJourneyStage = JOURNEY_STAGES[activeJourneyIndex];
+
+  // Rotate only while this section is visible. Respect reduced-motion settings,
+  // and pause while a visitor is interacting with the carousel.
+  useEffect(() => {
+    const section = journeyCarouselRef.current;
+    if (!section) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setIsJourneyInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsJourneyInView(entry.isIntersecting),
+      { threshold: 0.12 }
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    if (!isJourneyInView || isJourneyPaused || reduceMotion) return;
+    const timer = window.setInterval(() => {
+      setActiveJourneyIndex((current) => (current + 1) % JOURNEY_STAGES.length);
+    }, 6500);
+    return () => window.clearInterval(timer);
+  }, [isJourneyInView, isJourneyPaused, activeJourneyIndex]);
 
   return (
     <main className="home-scroll" style={{ background: '#0a0a0a', overflowX: 'hidden', fontSize: '18px' }}>
@@ -643,236 +884,124 @@ export default function Home() {
         `}</style>
       </section>
 
-      {/* ═════════════════════════════════════
-          §7  ไลฟ์ให้เป็น
-      ═════════════════════════════════════ */}
-      <section className="c365-scene" data-scene="7" style={{ position: 'relative', height: '100vh', overflow: 'hidden' }}>
-        <div ref={sec7BgRef} style={{ position: 'absolute', inset: 0, willChange: 'transform' }}>
-          <div className="c365-scene-bg-reveal">
-<img
-            className="c365-motion-bg" src="/images/i-can-live2.png"
-            alt="ไลฟ์ให้เป็น"
-            style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
-          />
-</div>
-        </div>
-        <div className="c365-journey-heading" data-aos="fade-up" data-aos-delay="100">
-          <p className="c365-journey-kicker">THE REAL PROFESSIONAL JOURNEY <span>01 / 03</span></p>
-          <h2 className="c365-journey-title">LIVE TO <span>START</span></h2>
-          <p className="c365-journey-description">รู้จักอาชีพ เตรียมระบบ เข้าใจพื้นฐานและความรับผิดชอบ</p>
-          <span className="c365-journey-rule" aria-hidden="true" />
-        </div>
-<div
-          style={{
-            position: 'absolute',
-            left: 'clamp(28px,5vw,72px)',
-            bottom: 'clamp(56px,8vh,100px)',
-            zIndex: 2,
-            display: 'flex',
-            gap: 'clamp(32px,4vw,56px)',
-              right: 'clamp(20px,5vw,72px)',
-            flexWrap: 'wrap',
-          }}
-        >
-          {[
-            { name: 'MAGNET — LIVE COMMERCE BLUEPRINT', sub: 'FREE',          slug: 'magnet' },
-            { name: 'THE FOUNDATION',               sub: 'ONLINE', slug: 'foundation' }
-          ].map((course, i) => (
-            <Link
-              key={course.name}
-              to={`/course/${course.slug}`}
-              className="c365-motion-card"
-              data-aos="fade-up"
-              data-aos-delay={String(i * 100)}
-              style={{ display: 'flex', gap: '14px', alignItems: 'stretch', textDecoration: 'none', WebkitTapHighlightColor: 'transparent' }}
-            >
-              <div style={{ width: '4px', background: RED, flexShrink: 0 }} />
-              <div>
-                <p style={{ fontSize: 'clamp(18px,1.8vw,24px)', fontWeight: 800, color: '#1a1a1a', lineHeight: 1.2 }}>
-                  {course.name}
-                </p>
-                <p style={{ fontSize: 'clamp(13px,1.1vw,15px)', color: 'rgba(0,0,0,0.6)', marginTop: '4px' }}>
-                  {course.sub}
-                </p>
-                <p style={{ fontSize: 'clamp(12px,1vw,14px)', color: 'rgba(0,0,0,0.7)', textDecoration: 'underline', textUnderlineOffset: '3px', marginTop: '8px' }}>
-                  เพิ่มเติม
-                </p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* ═════════════════════════════════════
-          §8  ไลฟ์ให้ขายได้
-      ═════════════════════════════════════ */}
-      <section className="c365-scene" data-scene="8" style={{ position: 'relative', height: '100vh', overflow: 'hidden' }}>
-        <div ref={sec8BgRef} style={{ position: 'absolute', inset: 0, willChange: 'transform' }}>
-          <div className="c365-scene-bg-reveal">
-<img
-            className="c365-motion-bg" src="/images/i-can-sale2.png"
-            alt="ไลฟ์ให้ขายได้"
-            style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
-          />
-</div>
-        </div>
-        <div className="c365-journey-heading" data-aos="fade-up" data-aos-delay="100">
-          <p className="c365-journey-kicker">THE REAL PROFESSIONAL JOURNEY <span>02 / 03</span></p>
-          <h2 className="c365-journey-title">LIVE TO <span>CONVERT</span></h2>
-          <p className="c365-journey-description">ไลฟ์ให้ขายได้</p>
-          <span className="c365-journey-rule" aria-hidden="true" />
-        </div>
-<div
-          style={{
-            position: 'absolute',
-            left: 'clamp(28px,5vw,72px)',
-            bottom: 'clamp(56px,8vh,100px)',
-            zIndex: 2,
-            display: 'flex',
-            gap: 'clamp(32px,4vw,56px)',
-              right: 'clamp(20px,5vw,72px)',
-            flexWrap: 'wrap',
-          }}
-        >
-          {[
-            { name: 'SIGNAL', sub: 'THE CONVERSION HOST : ONLINE',               slug:  'signal' },
-            { name: 'STAGE',  sub: 'COMMUNICATION MASTERY LAB : ONSITE 1 DAY', slug: 'stage' }
-          ].map((course, i) => (
-            <Link
-              key={course.name}
-              to={`/course/${course.slug}`}
-              className="c365-motion-card"
-              data-aos="fade-up"
-              data-aos-delay={String(i * 100)}
-              style={{ display: 'flex', gap: '14px', alignItems: 'stretch', textDecoration: 'none', WebkitTapHighlightColor: 'transparent' }}
-            >
-              <div style={{ width: '4px', background: RED, flexShrink: 0 }} />
-              <div>
-                <p style={{ fontSize: 'clamp(18px,1.8vw,24px)', fontWeight: 800, color: '#1a1a1a', lineHeight: 1.2 }}>
-                  {course.name}
-                </p>
-                <p style={{ fontSize: 'clamp(13px,1.1vw,15px)', color: 'rgba(0,0,0,0.6)', marginTop: '4px' }}>
-                  {course.sub}
-                </p>
-                <p style={{ fontSize: 'clamp(12px,1vw,14px)', color: 'rgba(0,0,0,0.7)', textDecoration: 'underline', textUnderlineOffset: '3px', marginTop: '8px' }}>
-                  เพิ่มเติม
-                </p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* ═════════════════════════════════════
-          §9  ไลฟ์ให้วัดผลและทำซ้ำได้
-      ═════════════════════════════════════ */}
-      <section className="c365-scene" data-scene="9" style={{ position: 'relative', height: '100vh', overflow: 'hidden' }}>
-        <div ref={sec9BgRef} style={{ position: 'absolute', inset: 0, willChange: 'transform' }}>
-          <div className="c365-scene-bg-reveal">
-<img
-            className="c365-motion-bg" src="/images/i-can-reply1.png"
-            alt="ไลฟ์ให้วัดผลและทำซ้ำได้"
-            style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
-          />
-</div>
-        </div>
-
-        <div className="c365-journey-heading" data-aos="fade-up" data-aos-delay="100">
-          <p className="c365-journey-kicker">THE REAL PROFESSIONAL JOURNEY <span>03 / 03</span></p>
-          <h2 className="c365-journey-title">LIVE TO <span>SCALE</span></h2>
-          <p className="c365-journey-description">ไลฟ์ให้วัดผลและทำซ้ำได้</p>
-          <span className="c365-journey-rule" aria-hidden="true" />
-        </div>
-        {/* ซ้ายล่าง — main course */}
-        <div
-          data-aos="fade-up"
-          className="c365-motion-float"
-          style={{
-            position: 'absolute',
-            left: 'clamp(28px,5vw,72px)',
-            bottom: 'clamp(48px,6vh,90px)',
-            zIndex: 2,
-          }}
-        >
-          <div style={{
-            display: 'inline-block',
-            background: '#F67C8C',
-            color: 'rgba(0,0,0,0.55)',
-            fontSize: '10px',
-            fontWeight: 800,
-            letterSpacing: '0.04em',
-            padding: '4px 10px 10px',
-            transform: 'rotate(-6deg)',
-            clipPath: 'polygon(0 0, 100% 0, 100% 68%, 50% 100%, 0 68%)',
-            marginBottom: '12px',
-            marginLeft: '-2px',
-          }}>
-            DON'T MISS!
-          </div>
-          <Link to="/course/brand-host-architect" style={{ display: 'flex', gap: '14px', alignItems: 'stretch', textDecoration: 'none' }}>
-            <div style={{ width: '4px', background: RED, flexShrink: 0 }} />
-            <div>
-              <p style={{ fontSize: 'clamp(18px,1.8vw,24px)', fontWeight: 800, color: '#1a1a1a', lineHeight: 1.2 }}>
-                The BRAND ARCHITECT
-              </p>
-              <p style={{ fontSize: 'clamp(13px,1.1vw,15px)', color: 'rgba(0,0,0,0.6)', marginTop: '4px' }}>
-                ONSITE 2 DAYS
-              </p>
-              <p style={{ fontSize: 'clamp(12px,1vw,14px)', color: 'rgba(0,0,0,0.7)', textDecoration: 'underline', textUnderlineOffset: '3px', marginTop: '8px' }}>
-                ดูรายละเอียด
-              </p>
+      {/* ═══════════════════════════════════════════════════════════════
+          §7–9  THE REAL JOURNEY — three-image album-style carousel
+          Images / copy / course links move together as one mapped stage.
+      ═══════════════════════════════════════════════════════════════ */}
+      <section
+        ref={journeyCarouselRef}
+        className="c365-scene c365-journey-carousel-section"
+        data-scene="7"
+        aria-label="The Real Journey — Live Commerce learning pathway"
+      >
+        <div className="c365-journey-carousel-ambient" aria-hidden="true" />
+        <div className="c365-journey-carousel-shell">
+          <header className="c365-journey-topline">
+            <div className="c365-journey-brand">
+              <span className="c365-journey-brand-mark" aria-hidden="true">▶</span>
+              <span>THE REAL JOURNEY</span>
             </div>
-          </Link>
-        </div>
-        {/* กลาง–ขวาล่าง — also list */}
-        <div
-          style={{
-            position: 'absolute',
-            bottom: 'clamp(28px,4vw,52px)',
-            left: '50%',
-            transform: 'translateX(-10%)',
-            zIndex: 2,
-            display: 'flex',
-            gap: '36px',
-            flexWrap: 'wrap',
-            right: 'clamp(16px,4vw,60px)',
-            alignItems: 'flex-end'
-          }}
-        >
-          {[
-            { name: 'THE FOUNDATION', sub: 'LIVE EXPLORER',                             slug: 'foundation' },
-            { name: 'SIGNAL',         sub: 'THE CONVERSION HOST : ONLINE',               slug: 'signal' },
-            { name: 'STAGE',          sub: 'THE COMMUNICATION MASTERY LAB : ONSITE 1 DAY', slug: 'stage'}
-          ].map((course, i) => (
-            <Link
-              key={course.name}
-              to={`/course/${course.slug}`}
-              className="c365-motion-card"
-              data-aos="fade-up"
-              data-aos-delay={String(i * 80 + 120)}
-              style={{ textDecoration: 'none' }}
-            >
-              <div style={{
-                fontSize: 'clamp(11px,0.9vw,14px)',
-                fontWeight: 600,
-                color: '#1a1a1a',
-                lineHeight: 1.2,
-                letterSpacing: '0.04em'
-              }}>
-                {course.name}
+            <p className="c365-journey-topline-note">A PROFESSIONAL LIVE COMMERCE PATHWAY</p>
+          </header>
+
+          <div
+            className="c365-journey-layout"
+            onMouseEnter={() => setIsJourneyPaused(true)}
+            onMouseLeave={() => setIsJourneyPaused(false)}
+            onFocusCapture={() => setIsJourneyPaused(true)}
+            onBlurCapture={(event) => {
+              const nextTarget = event.relatedTarget as Node | null;
+              if (!event.currentTarget.contains(nextTarget)) setIsJourneyPaused(false);
+            }}
+          >
+            <div className="c365-journey-visual">
+              <div className="c365-journey-gallery" aria-label="เลือกภาพเส้นทางการเรียนรู้">
+                {JOURNEY_STAGES.map((stage, index) => {
+                  const relativePosition = (index - activeJourneyIndex + JOURNEY_STAGES.length) % JOURNEY_STAGES.length;
+                  const positionClass = relativePosition === 0 ? 'is-active' : relativePosition === 1 ? 'is-next' : 'is-prev';
+                  return (
+                    <button
+                      key={stage.id}
+                      type="button"
+                      className={`c365-journey-artwork ${positionClass}`}
+                      onClick={() => setActiveJourneyIndex(index)}
+                      aria-label={`แสดงขั้นตอนที่ ${stage.step}: Live to ${stage.title.toLowerCase()}`}
+                      aria-pressed={index === activeJourneyIndex}
+                    >
+                      <img src={stage.image} alt={stage.imageAlt} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+                    </button>
+                  );
+                })}
               </div>
-              <div style={{
-                fontSize: '10px',
-                letterSpacing: '0.16em',
-                color: 'rgba(0,0,0,0.5)',
-                textTransform: 'uppercase',
-                marginTop: '3px',
-                fontWeight: 400
-              }}>
-                {course.sub}
+
+              <div className="c365-journey-controls" aria-label="ตัวควบคุมภาพเส้นทาง">
+                <button
+                  type="button"
+                  className="c365-journey-control"
+                  onClick={() => setActiveJourneyIndex((current) => (current + JOURNEY_STAGES.length - 1) % JOURNEY_STAGES.length)}
+                  aria-label="ภาพก่อนหน้า"
+                >
+                  <ArrowRight size={15} style={{ transform: 'rotate(180deg)' }} aria-hidden="true" />
+                </button>
+                <div className="c365-journey-dots" role="group" aria-label="เลือกขั้นตอน">
+                  {JOURNEY_STAGES.map((stage, index) => (
+                    <button
+                      key={stage.id}
+                      type="button"
+                      className="c365-journey-dot"
+                      onClick={() => setActiveJourneyIndex(index)}
+                      aria-label={`ไปยังขั้นตอน ${stage.step}`}
+                      aria-pressed={index === activeJourneyIndex}
+                    />
+                  ))}
+                </div>
+                <span className="c365-journey-count">{activeJourneyStage.step}</span>
+                <button
+                  type="button"
+                  className="c365-journey-control"
+                  onClick={() => setActiveJourneyIndex((current) => (current + 1) % JOURNEY_STAGES.length)}
+                  aria-label="ภาพถัดไป"
+                >
+                  <ArrowRight size={15} aria-hidden="true" />
+                </button>
               </div>
-            </Link>
-          ))}
+            </div>
+
+            <aside className="c365-journey-details">
+              <div className="c365-journey-copy" key={activeJourneyStage.id}>
+                <p className="c365-journey-kicker">THE REAL JOURNEY <span>{activeJourneyStage.step}</span></p>
+                <h2 className="c365-journey-title">LIVE TO <span>{activeJourneyStage.title}</span></h2>
+                <p className="c365-journey-description">{activeJourneyStage.description}</p>
+
+                <div className="c365-journey-course-list">
+                  {activeJourneyStage.courses.map((course) => (
+                    <Link key={course.slug} to={`/course/${course.slug}`} className="c365-journey-course">
+                      <span className="c365-journey-course-rule" aria-hidden="true" />
+                      <span>
+                        <span className="c365-journey-course-name">{course.name}</span>
+                        <span className="c365-journey-course-subtitle">{course.subtitle}</span>
+                        <span className="c365-journey-course-cta">
+                          {'availability' in course ? '(coming soon)' : 'เพิ่มเติม'}
+                          <ArrowRight size={12} aria-hidden="true" />
+                        </span>
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+
+                {'journeyLinks' in activeJourneyStage && (
+                  <nav className="c365-journey-index" aria-label="หลักสูตรในเส้นทาง THE REAL JOURNEY">
+                    {activeJourneyStage.journeyLinks.map((course) => (
+                      <Link key={course.slug} to={`/course/${course.slug}`} className="c365-journey-index-link">
+                        <strong>{course.name}</strong>
+                        <span>{course.subtitle}</span>
+                      </Link>
+                    ))}
+                  </nav>
+                )}
+              </div>
+            </aside>
+          </div>
         </div>
       </section>
 
